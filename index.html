@@ -14,7 +14,7 @@
     :root {
       --ink-dark: #020617;
       --panel-bg: rgba(9, 15, 29, 0.86);
-      --panel-border: rgba(148, 163, 184, 0.25);
+      --panel-border: rgba(148, 163, 184, 0.24);
     }
 
     * {
@@ -85,7 +85,7 @@
       background: rgba(9, 15, 29, 0.84);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
       box-shadow: 0 8px 20px rgba(2, 6, 23, 0.55);
       border-radius: 9999px;
       pointer-events: auto;
@@ -164,16 +164,15 @@
     <div id="canvas-host"></div>
 
     <!-- =================================================================== -->
-    <!-- HUD DA CORRIDA (LIMPA, SEM NENHUMA PLACA OU BARRA SOBRE O HERÓI)      -->
+    <!-- HUD DA CORRIDA (LIMPA, SEM NENHUMA PLACA OU ELEMENTO SOBRE O HERÓI)  -->
     <!-- =================================================================== -->
     <div id="hud-layer" class="hidden absolute inset-0 z-20 pointer-events-none p-2.5 sm:p-4 flex flex-col justify-between">
       <div class="space-y-1.5">
-        <!-- Linha superior compacta -->
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <div class="glass-chip px-3 py-1 flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span id="hud-player-tag" class="text-xs font-extrabold text-white truncate max-w-[110px]">Convidado</span>
+              <span id="hud-player-tag" class="text-xs font-extrabold text-white truncate max-w-[115px]">Convidado</span>
             </div>
 
             <div class="glass-chip px-3 py-1 flex items-center gap-1.5">
@@ -182,7 +181,7 @@
             </div>
 
             <div class="glass-chip px-3 py-1 flex items-center gap-1.5">
-              <span class="inline-block w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-yellow-100 shadow-sm"></span>
+              <span class="inline-block w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-yellow-100"></span>
               <span id="hud-coins" class="font-display text-sm sm:text-base font-extrabold text-amber-300 tabular-nums">0</span>
               <span id="hud-mult" class="hidden text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-400 text-slate-950">2X</span>
             </div>
@@ -195,7 +194,7 @@
             <div class="glass-chip px-3 py-1 flex items-center gap-1.5">
               <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Tempo</span>
               <span id="hud-run-clock" class="font-display text-sm sm:text-base font-extrabold text-white tabular-nums">00:00</span>
-              <span id="hud-rush-tag" class="hidden text-[10px] font-black px-1.5 py-0.5 rounded bg-rose-500 text-white animate-pulse">01:00+</span>
+              <span id="hud-rush-tag" class="hidden text-[10px] font-black px-1.5 py-0.5 rounded bg-rose-500 text-white">01:00+</span>
             </div>
           </div>
 
@@ -209,13 +208,13 @@
           </div>
         </div>
 
-        <!-- Cronômetro SEM MOEDA bem no topo da HUD: congela exatamente onde parou ao tocar em moeda -->
+        <!-- Cronômetro SEM MOEDA no topo: congela exatamente ao coletar uma moeda -->
         <div class="flex justify-center pt-0.5">
           <div id="coin-timer-box" class="timer-pill-running px-4 py-1.5 flex items-center gap-3">
             <div id="coin-timer-bar" class="w-1.5 h-7 rounded-full bg-amber-400"></div>
             <div class="flex items-center gap-2.5">
               <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300">
-                Sem Moeda
+                SEM MOEDA
               </span>
               <span id="coin-timer-val" class="font-display text-lg sm:text-2xl font-black text-white tabular-nums">0.0s</span>
               <span id="coin-timer-state" class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">
@@ -226,7 +225,7 @@
         </div>
       </div>
 
-      <!-- Botões virtuais opcionais para toque -->
+      <!-- Controles virtuais opcionais por toque -->
       <div id="touch-pad" class="hidden flex items-end justify-between gap-3 pb-1">
         <div class="flex items-center gap-2.5">
           <button id="pad-left" type="button" class="action-btn bg-slate-900/90 text-white font-black w-14 h-14 flex items-center justify-center text-xl">◀</button>
@@ -240,10 +239,9 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- MENU DE ENTRADA COM LOGIN (NOME + SENHA) & TOP GLOBAL PÚBLICO       -->
+    <!-- MENU DE ENTRADA COM TOP GLOBAL PÚBLICO & CONTA (NOME + SENHA)        -->
     <!-- =================================================================== -->
     <div id="menu-layer" class="absolute inset-0 z-10 flex flex-col justify-between p-4 sm:p-6 bg-gradient-to-t from-slate-950/92 via-slate-950/32 to-slate-950/72 overflow-y-auto scroll-thin">
-      <!-- Barra superior de status -->
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
           <div class="glass-chip px-3.5 py-1.5 flex items-center gap-2">
@@ -263,10 +261,10 @@
         <div class="flex flex-wrap items-center gap-2">
           <div id="sync-status-chip" class="glass-chip px-3 py-1.5 text-xs font-bold text-cyan-300 flex items-center gap-1.5">
             <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="sync-status-text">Top Global Público</span>
+            <span id="sync-status-text">Top Global Compartilhado</span>
           </div>
           <div class="glass-chip px-3 py-1.5 text-xs font-semibold text-slate-200">
-            Bioma: <span id="menu-biome" class="text-amber-300 font-bold">Metrópole Dourada</span>
+            Bioma: <span id="menu-biome" class="text-amber-300 font-bold">Cidade Neon</span>
           </div>
           <div class="glass-chip px-3 py-1.5 text-xs font-semibold text-slate-200">
             Personagem: <span id="menu-char" class="text-emerald-300 font-bold">Lucas</span>
@@ -274,20 +272,19 @@
         </div>
       </div>
 
-      <!-- Conteúdo central: Título + Prévia do Top Global Público à esquerda | Conta/Login à direita -->
       <div class="my-auto py-3 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
         <div class="lg:col-span-6 space-y-3">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-bold uppercase tracking-wider">
-            <span>✦</span> Corrida Infinita 3D Cinematográfica
+            <span>✦</span> Corrida Infinita 3D
           </div>
           <h1 class="font-display text-4xl sm:text-6xl font-black text-white drop-shadow-[0_6px_18px_rgba(2,6,23,0.9)] leading-none">
             RUSH 3D
           </h1>
           <p class="text-xs sm:text-sm text-slate-200 max-w-lg leading-relaxed">
-            Desvie das moedas para aumentar seu tempo no cronômetro <strong class="text-amber-300">SEM MOEDA</strong>. Ao tocar em uma moeda, o cronômetro congela e grava seu nome e recorde no <strong class="text-cyan-300">Top Global Público</strong>.
+            Seu cronômetro <strong class="text-amber-300">SEM MOEDA</strong> define o recorde e congela ao tocar em moeda. Após <strong class="text-rose-300">01:00</strong>, a velocidade acelera forte.
           </p>
 
-          <!-- Prévia Pública do Top Global visível para todos os visitantes do site -->
+          <!-- Top Global Público visível para todos os visitantes antes do login -->
           <div class="glass-panel p-3.5 max-w-md border-amber-400/30 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -304,14 +301,13 @@
           </div>
         </div>
 
-        <!-- Cartão de Autenticação (Nome + Senha) / Jogador Logado -->
+        <!-- Cartão de Conta (Nome + Senha) / Jogador Conectado -->
         <div class="lg:col-span-6">
-          <!-- Formulário de Login / Cadastro -->
           <div id="auth-form-card" class="glass-panel p-4 sm:p-5 max-w-md ml-auto space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h2 class="font-display text-base sm:text-lg font-extrabold text-white">CONTA DO JOGADOR</h2>
-                <p class="text-[11px] text-slate-300">Informe seu nome e senha para publicar seus recordes no Top Global do site.</p>
+                <h2 class="font-display text-base sm:text-lg font-extrabold text-white">ENTRAR OU CADASTRAR</h2>
+                <p class="text-[11px] text-slate-300">Use seu Nome e Senha para salvar e publicar seus recordes no Top Global.</p>
               </div>
               <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0">
                 Top Global
@@ -320,8 +316,8 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label for="input-player-name" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Seu Nome</label>
-                <input id="input-player-name" type="text" maxlength="18" placeholder="Ex: LucasRunner" autocomplete="username"
+                <label for="input-player-name" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Nome do Jogador</label>
+                <input id="input-player-name" type="text" maxlength="20" placeholder="Ex: RafaelRunner" autocomplete="username"
                   class="w-full px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
               </div>
               <div>
@@ -343,15 +339,14 @@
             </div>
           </div>
 
-          <!-- Cartão de Jogador Conectado -->
           <div id="auth-logged-card" class="hidden glass-panel p-4 sm:p-5 max-w-md ml-auto space-y-3 border-emerald-400/40">
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div id="logged-avatar" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 to-emerald-500 text-slate-950 font-display font-black text-lg flex items-center justify-center shrink-0">
-                  L
+                  R
                 </div>
                 <div class="min-w-0">
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Conectado no Top Global</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Conta Ativa no Top Global</div>
                   <div id="logged-player-name" class="font-display text-lg font-extrabold text-white truncate">Jogador</div>
                 </div>
               </div>
@@ -361,15 +356,15 @@
             </div>
             <div class="grid grid-cols-3 gap-2 text-center">
               <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
-                <div class="text-[10px] uppercase text-slate-400 font-bold">Seu Recorde</div>
+                <div class="text-[10px] uppercase text-slate-400 font-bold">Recorde</div>
                 <div id="logged-best-timer" class="font-display text-sm font-extrabold text-amber-300 tabular-nums">0.0s</div>
               </div>
               <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
-                <div class="text-[10px] uppercase text-slate-400 font-bold">Posição Top</div>
+                <div class="text-[10px] uppercase text-slate-400 font-bold">Posição</div>
                 <div id="logged-top-pos" class="font-display text-sm font-extrabold text-cyan-300">#1</div>
               </div>
               <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
-                <div class="text-[10px] uppercase text-slate-400 font-bold">Corridas</div>
+                <div class="text-[10px] uppercase text-slate-400 font-bold">Partidas</div>
                 <div id="logged-runs" class="font-display text-sm font-extrabold text-emerald-300 tabular-nums">0</div>
               </div>
             </div>
@@ -435,7 +430,7 @@
         <h2 class="font-display text-2xl sm:text-3xl font-black text-white">GAME OVER</h2>
         <div class="grid grid-cols-3 gap-2.5">
           <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3">
-            <div class="text-[10px] uppercase text-slate-400 font-bold">Cronômetro</div>
+            <div class="text-[10px] uppercase text-slate-400 font-bold">SEM MOEDA</div>
             <div id="go-timer" class="font-display text-lg font-black text-amber-300 tabular-nums">0.0s</div>
           </div>
           <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3">
@@ -447,7 +442,7 @@
             <div id="go-extra" class="font-display text-sm font-black text-emerald-300 tabular-nums mt-1">0m • 0</div>
           </div>
         </div>
-        <p id="go-info" class="text-xs text-slate-300">Seu nome e recorde foram atualizados no Top Global Público.</p>
+        <p id="go-info" class="text-xs text-slate-300">Seu recorde pelo cronômetro SEM MOEDA foi enviado ao Top Global.</p>
         <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
           <button id="btn-retry" type="button" class="action-btn bg-emerald-400 text-slate-950 font-black py-3 flex-1">JOGAR NOVAMENTE</button>
           <button id="btn-go-menu" type="button" class="action-btn bg-slate-800 text-white font-bold py-3 flex-1">MENU</button>
@@ -478,15 +473,14 @@
     import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =======================================================================
-    // CONFIGURAÇÃO DO TOP GLOBAL PÚBLICO PARA SEU SITE
-    // Se hospedar este arquivo fora deste ambiente (ex: Vercel, Netlify, GitHub Pages),
-    // cole abaixo o objeto firebaseConfig gratuito do seu projeto Firebase para que
-    // todos os visitantes do seu site compartilhem o mesmo Top Global em tempo real.
+    // CONFIGURAÇÃO DO TOP GLOBAL COMPARTILHADO ENTRE SITES E APARELHOS
     // =======================================================================
     const CUSTOM_FIREBASE_CONFIG = null;
+    const CUSTOM_PUBLIC_LEADERBOARD_ENDPOINT = null;
+    const PUBLIC_LEADERBOARD_BOARD_ID = 'rush3d_global_leaderboard_v1';
 
     // =======================================================================
-    // 1. CATÁLOGO DE 10 PERSONAGENS REALISTAS ESTILIZADOS, 6 BIOMAS & 6 POWER-UPS
+    // 1. CATÁLOGO DE 10 PERSONAGENS, 6 BIOMAS & 6 POWER-UPS
     // =======================================================================
     const ACCOUNTS_KEY = 'rush3d_accounts_db_v1';
     const SESSION_KEY = 'rush3d_active_session_v1';
@@ -497,56 +491,40 @@
     const SEG_COUNT = 16;
 
     const CHARACTERS = [
-      { id: 'lucas', name: 'Lucas', price: 0, skin: 0xf1c27d, hair: 0x1e293b, jacket: 0x2563eb, shirt: 0xf8fafc, pants: 0x0f172a, shoes: 0xef4444, desc: 'Atleta urbano com jaqueta azul esportiva e tênis vermelhos.' },
-      { id: 'maya', name: 'Maya', price: 250, skin: 0xd99b66, hair: 0x3f2305, jacket: 0xec4899, shirt: 0x1e293b, pants: 0x1e1b4b, shoes: 0x38bdf8, desc: 'Corredora ágil com jaqueta magenta e estilo parkour.' },
-      { id: 'kaito', name: 'Kaito', price: 450, skin: 0xf5cba7, hair: 0x090d16, jacket: 0x1e293b, shirt: 0xdc2626, pants: 0x111827, shoes: 0xfbbf24, desc: 'Especialista em velocidade com traje tático escuro.' },
-      { id: 'astra', name: 'Astra', price: 700, skin: 0xe0ac69, hair: 0xf8fafc, jacket: 0xf8fafc, shirt: 0x0284c7, pants: 0x334155, shoes: 0xf97316, desc: 'Piloto espacial com traje branco aerodinâmico.' },
-      { id: 'dante', name: 'Dante', price: 950, skin: 0xc68642, hair: 0x1c1917, jacket: 0x991b1b, shirt: 0xfbbf24, pants: 0x1c1917, shoes: 0xd97706, desc: 'Explorador de elite com casaco carmesim.' },
-      { id: 'valeria', name: 'Valéria', price: 1200, skin: 0xfad7b5, hair: 0xb45309, jacket: 0x059669, shirt: 0xfef08a, pants: 0x064e3b, shoes: 0xf8fafc, desc: 'Guardiã da floresta com equipamento verde esmeralda.' },
-      { id: 'orion', name: 'Órion', price: 1500, skin: 0x8d5524, hair: 0x090d16, jacket: 0x6d28d9, shirt: 0x38bdf8, pants: 0x1e1b4b, shoes: 0x22d3ee, desc: 'Corredor cibernético com jaqueta violeta.' },
-      { id: 'helena', name: 'Helena', price: 1800, skin: 0xf1c27d, hair: 0xd97706, jacket: 0xeab308, shirt: 0x0f172a, pants: 0x1e293b, shoes: 0xfacc15, desc: 'Campeã das pistas com traje dourado.' },
-      { id: 'rafael', name: 'Rafael', price: 2200, skin: 0xd2996c, hair: 0x27272a, jacket: 0x0d9488, shirt: 0xf8fafc, pants: 0x134e4a, shoes: 0x34d399, desc: 'Aventureiro profissional com conjunto turquesa.' },
-      { id: 'nova', name: 'Nova', price: 2600, skin: 0xe6b88a, hair: 0x6366f1, jacket: 0x0f172a, shirt: 0x22d3ee, pants: 0x020617, shoes: 0x818cf8, desc: 'Lenda futurista com traje obsidiana e detalhes neon.' }
+      { id: 'lucas', name: 'Lucas', price: 0, skin: 0xf1c27d, hair: 0x1e293b, jacket: 0x2563eb, shirt: 0xf8fafc, pants: 0x0f172a, shoes: 0xef4444, accent: 0xf97316, accentStyle: 'cap', desc: 'Atleta urbano com boné esportivo e jaqueta azul.' },
+      { id: 'maya', name: 'Maya', price: 250, skin: 0xd99b66, hair: 0x3f2305, jacket: 0xec4899, shirt: 0x1e293b, pants: 0x1e1b4b, shoes: 0x38bdf8, accent: 0xfbbf24, accentStyle: 'scarf', desc: 'Corredora ágil com lenço dourado e jaqueta magenta.' },
+      { id: 'kaito', name: 'Kaito', price: 450, skin: 0xf5cba7, hair: 0x090d16, jacket: 0x1e293b, shirt: 0xdc2626, pants: 0x111827, shoes: 0xfbbf24, accent: 0xef4444, accentStyle: 'headband', desc: 'Velocista com faixa vermelha e traje tático escuro.' },
+      { id: 'astra', name: 'Astra', price: 700, skin: 0xe0ac69, hair: 0xf8fafc, jacket: 0xf8fafc, shirt: 0x0284c7, pants: 0x334155, shoes: 0xf97316, accent: 0x38bdf8, accentStyle: 'visor', desc: 'Piloto espacial com viseira ciano e traje branco.' },
+      { id: 'dante', name: 'Dante', price: 950, skin: 0xc68642, hair: 0x1c1917, jacket: 0x991b1b, shirt: 0xfbbf24, pants: 0x1c1917, shoes: 0xd97706, accent: 0xf59e0b, accentStyle: 'collar', desc: 'Explorador de elite com gola dourada e casaco carmesim.' },
+      { id: 'valeria', name: 'Valéria', price: 1200, skin: 0xfad7b5, hair: 0xb45309, jacket: 0x059669, shirt: 0xfef08a, pants: 0x064e3b, shoes: 0xf8fafc, accent: 0x10b981, accentStyle: 'hood', desc: 'Guardiã da floresta com capuz e uniforme esmeralda.' },
+      { id: 'orion', name: 'Órion', price: 1500, skin: 0x8d5524, hair: 0x090d16, jacket: 0x6d28d9, shirt: 0x38bdf8, pants: 0x1e1b4b, shoes: 0x22d3ee, accent: 0x22d3ee, accentStyle: 'visor', desc: 'Corredor cibernético com viseira neon e jaqueta violeta.' },
+      { id: 'helena', name: 'Helena', price: 1800, skin: 0xf1c27d, hair: 0xd97706, jacket: 0xeab308, shirt: 0x0f172a, pants: 0x1e293b, shoes: 0xfacc15, accent: 0xfef08a, accentStyle: 'scarf', desc: 'Campeã das pistas com lenço claro e traje dourado.' },
+      { id: 'rafael', name: 'Rafael', price: 2200, skin: 0xd2996c, hair: 0x27272a, jacket: 0x0d9488, shirt: 0xf8fafc, pants: 0x134e4a, shoes: 0x34d399, accent: 0xf97316, accentStyle: 'cap', desc: 'Aventureiro profissional com boné e conjunto turquesa.' },
+      { id: 'nova', name: 'Nova', price: 2600, skin: 0xe6b88a, hair: 0x6366f1, jacket: 0x0f172a, shirt: 0x22d3ee, pants: 0x020617, shoes: 0x818cf8, accent: 0x22d3ee, accentStyle: 'collar', desc: 'Lenda futurista com gola iluminada e traje obsidiana.' }
     ];
 
     const BIOMES = [
       {
-        id: 'city',
-        name: 'Metrópole Dourada',
+        id: 'city_neon',
+        name: 'Cidade Neon',
         unlockMeters: 0,
         price: 0,
-        skyTop: 0x1d4ed8,
-        fog: 0x60a5fa,
+        skyTop: 0x0f172a,
+        fog: 0x1e1b4b,
         ground: 0x1e293b,
-        side: 0x334155,
-        prop: 0x475569,
-        leaf: 0x16a34a,
-        sun: 0xfde047,
-        ambient: 0.78,
-        sunInt: 1.2,
-        desc: 'Avenida moderna iluminada pelo pôr do sol.'
+        side: 0x0f172a,
+        prop: 0x312e81,
+        leaf: 0x22d3ee,
+        sun: 0x38bdf8,
+        ambient: 0.72,
+        sunInt: 1.15,
+        desc: 'Avenida urbana iluminada por luzes neon.'
       },
       {
-        id: 'forest',
-        name: 'Vale Esmeralda',
+        id: 'golden_desert',
+        name: 'Deserto Dourado',
         unlockMeters: 150,
         price: 200,
-        skyTop: 0x0284c7,
-        fog: 0x7dd3fc,
-        ground: 0x3f2e21,
-        side: 0x15803d,
-        prop: 0x78350f,
-        leaf: 0x22c55e,
-        sun: 0xfef08a,
-        ambient: 0.82,
-        sunInt: 1.15,
-        desc: 'Trilhos cercados por árvores e natureza.'
-      },
-      {
-        id: 'desert',
-        name: 'Cânion Solar',
-        unlockMeters: 350,
-        price: 400,
         skyTop: 0xd97706,
         fog: 0xfcd34d,
         ground: 0x92400e,
@@ -556,13 +534,45 @@
         sun: 0xfffbeb,
         ambient: 0.88,
         sunInt: 1.3,
-        desc: 'Dunas douradas e rochas sob sol intenso.'
+        desc: 'Areias douradas e formações rochosas sob o sol.'
       },
       {
-        id: 'snow',
-        name: 'Picos Alpinos',
+        id: 'ancient_forest',
+        name: 'Floresta Ancestral',
+        unlockMeters: 350,
+        price: 400,
+        skyTop: 0x065f46,
+        fog: 0x34d399,
+        ground: 0x3f2e21,
+        side: 0x14532d,
+        prop: 0x78350f,
+        leaf: 0x22c55e,
+        sun: 0xfef08a,
+        ambient: 0.8,
+        sunInt: 1.15,
+        desc: 'Trilhos antigos cercados por árvores centenárias.'
+      },
+      {
+        id: 'magma_volcano',
+        name: 'Vulcao Magma',
         unlockMeters: 600,
         price: 650,
+        skyTop: 0x450a0a,
+        fog: 0x7f1d1d,
+        ground: 0x1c1917,
+        side: 0x292524,
+        prop: 0x44403c,
+        leaf: 0xf97316,
+        sun: 0xfb923c,
+        ambient: 0.68,
+        sunInt: 1.25,
+        desc: 'Rocha vulcânica escura com brilho incandescente.'
+      },
+      {
+        id: 'frozen_tundra',
+        name: 'Tundra Gelada',
+        unlockMeters: 900,
+        price: 900,
         skyTop: 0x0369a1,
         fog: 0xe0f2fe,
         ground: 0x475569,
@@ -572,27 +582,11 @@
         sun: 0xffffff,
         ambient: 0.86,
         sunInt: 1.1,
-        desc: 'Montanhas nevadas com iluminação cristalina.'
+        desc: 'Campos gelados e picos cristalinos de inverno.'
       },
       {
-        id: 'night',
-        name: 'Baía Noturna',
-        unlockMeters: 900,
-        price: 900,
-        skyTop: 0x020617,
-        fog: 0x1e1b4b,
-        ground: 0x0f172a,
-        side: 0x1e293b,
-        prop: 0x334155,
-        leaf: 0x0f766e,
-        sun: 0xe2e8f0,
-        ambient: 0.62,
-        sunInt: 0.82,
-        desc: 'Céu estrelado com luzes da cidade.'
-      },
-      {
-        id: 'futuristic',
-        name: 'Horizonte Cyber',
+        id: 'cyber_metro',
+        name: 'Ciber Metro',
         unlockMeters: 1250,
         price: 1200,
         skyTop: 0x090d16,
@@ -601,10 +595,10 @@
         side: 0x0891b2,
         prop: 0x4f46e5,
         leaf: 0x22d3ee,
-        sun: 0x38bdf8,
-        ambient: 0.8,
+        sun: 0x22d3ee,
+        ambient: 0.78,
         sunInt: 1.2,
-        desc: 'Arquitetura futurista com brilho ciano.'
+        desc: 'Corredor ferroviário metropolitano de alta tecnologia.'
       }
     ];
 
@@ -626,15 +620,15 @@
     ];
 
     const ACHIEVEMENTS = [
-      { id: 't10', name: '10 Segundos Sem Moeda', desc: 'Alcance 10.0s no cronômetro sem pegar moeda.', reward: 100, check: s => s.bestTimerSec >= 10 },
-      { id: 't25', name: 'Foco Absoluto (25s)', desc: 'Alcance 25.0s no cronômetro sem pegar moeda.', reward: 250, check: s => s.bestTimerSec >= 25 },
+      { id: 't10', name: '10 Segundos Sem Moeda', desc: 'Alcance 10.0s no cronômetro SEM MOEDA.', reward: 100, check: s => s.bestTimerSec >= 10 },
+      { id: 't25', name: 'Foco Absoluto (25s)', desc: 'Alcance 25.0s no cronômetro SEM MOEDA.', reward: 250, check: s => s.bestTimerSec >= 25 },
       { id: 'c100', name: '100 Moedas', desc: 'Colete 100 moedas no total.', reward: 150, check: s => s.stats.totalCoins >= 100 },
       { id: 'ch3', name: '3 Personagens', desc: 'Desbloqueie 3 personagens.', reward: 300, check: s => s.unlockedChars.length >= 3 },
       { id: 'bm3', name: '3 Biomas', desc: 'Desbloqueie 3 biomas.', reward: 300, check: s => s.unlockedBiomes.length >= 3 }
     ];
 
     // =======================================================================
-    // 2. SISTEMA DE CONTAS (NOME + SENHA) & TOP GLOBAL PÚBLICO
+    // 2. CONTAS (NOME + SENHA) & TOP GLOBAL COMPARTILHADO ENTRE SITES/APARELHOS
     // =======================================================================
     function createFreshProfile(displayName) {
       return {
@@ -645,8 +639,8 @@
         xp: 0,
         selectedChar: 'lucas',
         unlockedChars: ['lucas'],
-        selectedBiome: 'city',
-        unlockedBiomes: ['city'],
+        selectedBiome: 'city_neon',
+        unlockedBiomes: ['city_neon'],
         powerupLevels: {
           magnet: 1,
           superjump: 1,
@@ -715,7 +709,7 @@
     let cloudDb = null;
     let cloudAuth = null;
     let cloudReady = false;
-    let cloudAppId = 'rush-3d-site';
+    let cloudAppId = 'rush-3d-app';
 
     function escapeHtml(str) {
       return String(str)
@@ -737,6 +731,113 @@
       if (txt) txt.textContent = labelText;
     }
 
+    function normalizeLeaderboardEntry(raw, fallbackId = 'player') {
+      if (!raw || typeof raw !== 'object') return null;
+      const name = String(raw.name || 'Jogador').trim().slice(0, 20);
+      if (!name) return null;
+      const dedupKey = String(raw.accountId || name.toLowerCase()).trim().toLowerCase().slice(0, 64) || fallbackId;
+      return {
+        accountId: dedupKey,
+        name,
+        timerSec: Math.max(0, Number(raw.timerSec || 0)),
+        meters: Math.max(0, Math.floor(Number(raw.meters || 0))),
+        coins: Math.max(0, Math.floor(Number(raw.coins || 0))),
+        characterName: String(raw.characterName || 'Lucas').slice(0, 24),
+        rank: String(raw.rank || 'Corredor Iniciante').slice(0, 32),
+        updatedAt: Number(raw.updatedAt || Date.now())
+      };
+    }
+
+    function mergeAndSortGlobalTop(incomingEntries = [], replaceLocalFromServer = false) {
+      const mergedMap = new Map();
+
+      if (!replaceLocalFromServer) {
+        for (const localItem of readGlobalTop()) {
+          const norm = normalizeLeaderboardEntry(localItem);
+          if (norm) mergedMap.set(norm.accountId, norm);
+        }
+      }
+
+      for (const item of incomingEntries) {
+        const norm = normalizeLeaderboardEntry(item);
+        if (!norm) continue;
+        const prev = mergedMap.get(norm.accountId);
+        if (!prev) {
+          mergedMap.set(norm.accountId, norm);
+        } else {
+          const betterTimer = norm.timerSec >= prev.timerSec;
+          mergedMap.set(norm.accountId, {
+            ...prev,
+            name: norm.name || prev.name,
+            timerSec: Math.max(prev.timerSec, norm.timerSec),
+            meters: betterTimer ? Math.max(prev.meters, norm.meters) : Math.max(prev.meters, norm.meters),
+            coins: betterTimer ? Math.max(prev.coins, norm.coins) : Math.max(prev.coins, norm.coins),
+            characterName: norm.characterName || prev.characterName,
+            rank: norm.rank || prev.rank,
+            updatedAt: Math.max(prev.updatedAt, norm.updatedAt)
+          });
+        }
+      }
+
+      const sorted = Array.from(mergedMap.values()).sort(
+        (a, b) => (Number(b.timerSec || 0) - Number(a.timerSec || 0)) || (Number(b.meters || 0) - Number(a.meters || 0))
+      );
+
+      globalTopList = sorted;
+      writeGlobalTop(sorted);
+      renderMenuTopPreview();
+      refreshMenu();
+      return sorted;
+    }
+
+    function getPublicRestUrl() {
+      if (CUSTOM_PUBLIC_LEADERBOARD_ENDPOINT) {
+        return String(CUSTOM_PUBLIC_LEADERBOARD_ENDPOINT);
+      }
+      return `https://kvdb.io/A9xK3mP7wR2nL5vT/${encodeURIComponent(PUBLIC_LEADERBOARD_BOARD_ID)}`;
+    }
+
+    async function pullUniversalLeaderboard() {
+      const url = getPublicRestUrl();
+      try {
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) {
+          if (res.status === 404) {
+            updateSyncStatusBadge(true, 'Top Global Compartilhado');
+          }
+          return;
+        }
+        const data = await res.json();
+        const entries = Array.isArray(data)
+          ? data
+          : (data && Array.isArray(data.entries) ? data.entries : []);
+        mergeAndSortGlobalTop(entries, true);
+        updateSyncStatusBadge(true, 'Top Global Compartilhado');
+      } catch (err) {
+        updateSyncStatusBadge(false, 'Cache Local (Sem Rede)');
+      }
+    }
+
+    async function pushUniversalLeaderboard(sortedEntries) {
+      const url = getPublicRestUrl();
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            boardId: PUBLIC_LEADERBOARD_BOARD_ID,
+            updatedAt: Date.now(),
+            entries: sortedEntries.slice(0, 100)
+          })
+        });
+        if (res.ok) {
+          updateSyncStatusBadge(true, 'Top Global Compartilhado');
+        }
+      } catch (err) {
+        updateSyncStatusBadge(false, 'Cache Local (Sem Rede)');
+      }
+    }
+
     function renderMenuTopPreview() {
       const container = document.getElementById('menu-top-preview-list');
       if (!container) return;
@@ -755,7 +856,7 @@
         return;
       }
 
-      const activeId = currentAccountKey || 'guest_player';
+      const activeId = currentAccountKey || 'convidado';
       container.innerHTML = sorted.slice(0, 3).map((entry, idx) => {
         const isMe = entry.accountId === activeId;
         const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉';
@@ -764,10 +865,11 @@
             <div class="flex items-center gap-2 min-w-0">
               <span>${medal}</span>
               <span class="font-bold text-white truncate">${escapeHtml(entry.name || 'Jogador')}</span>
+              <span class="text-[10px] text-slate-400 hidden sm:inline">• ${escapeHtml(entry.characterName || 'Lucas')}</span>
               ${isMe ? '<span class="text-[9px] px-1.5 py-0.2 rounded bg-cyan-400/20 text-cyan-300 font-black">VOCÊ</span>' : ''}
             </div>
             <div class="shrink-0 font-display font-extrabold text-amber-300 tabular-nums">
-              ${Number(entry.timerSec || 0).toFixed(1)}s <span class="text-[10px] text-emerald-300 font-sans font-bold">(${Number(entry.meters || 0)}m)</span>
+              ${Number(entry.timerSec || 0).toFixed(1)}s <span class="text-[10px] text-emerald-300 font-sans font-bold">(${Number(entry.meters || 0)}m • ${Number(entry.coins || 0)} 🪙)</span>
             </div>
           </div>
         `;
@@ -775,18 +877,25 @@
     }
 
     async function initPublicLeaderboardCloud() {
+      renderMenuTopPreview();
+      await pullUniversalLeaderboard();
+
+      if (!window.__rush3dLeaderboardPoll) {
+        window.__rush3dLeaderboardPoll = setInterval(() => {
+          pullUniversalLeaderboard();
+        }, 12000);
+      }
+
       try {
         const rawConfig = typeof __firebase_config !== 'undefined'
           ? JSON.parse(__firebase_config)
           : CUSTOM_FIREBASE_CONFIG;
 
         if (!rawConfig || !rawConfig.apiKey) {
-          updateSyncStatusBadge(false, 'Top Global Local');
-          renderMenuTopPreview();
           return;
         }
 
-        cloudAppId = typeof __app_id !== 'undefined' ? __app_id : 'rush-3d-site';
+        cloudAppId = typeof __app_id !== 'undefined' ? __app_id : 'rush-3d-app';
         const app = initializeApp(rawConfig);
         cloudAuth = getAuth(app);
         cloudDb = getFirestore(app);
@@ -798,60 +907,31 @@
         }
 
         if (!cloudAuth.currentUser) {
-          updateSyncStatusBadge(false, 'Top Global Local');
           return;
         }
 
         cloudReady = true;
-        updateSyncStatusBadge(true, 'Top Global Público');
+        updateSyncStatusBadge(true, 'Top Global Compartilhado');
 
         const publicCol = collection(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'rush3d_global_top');
         onSnapshot(
           publicCol,
           (snapshot) => {
-            const mergedMap = new Map();
-            for (const localItem of readGlobalTop()) {
-              if (localItem && localItem.accountId) {
-                mergedMap.set(localItem.accountId, localItem);
-              }
-            }
+            const docsList = [];
             snapshot.forEach((docSnap) => {
               const data = docSnap.data();
               if (!data || !data.name) return;
-              const id = data.accountId || docSnap.id;
-              const prev = mergedMap.get(id);
-              const timerVal = Number(data.timerSec || 0);
-              const metersVal = Number(data.meters || 0);
-              const coinsVal = Number(data.coins || 0);
-              if (!prev || timerVal >= Number(prev.timerSec || 0)) {
-                mergedMap.set(id, {
-                  accountId: id,
-                  name: String(data.name).slice(0, 20),
-                  timerSec: timerVal,
-                  meters: metersVal,
-                  coins: coinsVal,
-                  characterName: data.characterName || 'Lucas',
-                  rank: data.rank || 'Corredor Iniciante',
-                  updatedAt: Number(data.updatedAt || Date.now())
-                });
-              }
+              docsList.push({
+                ...data,
+                accountId: data.accountId || docSnap.id
+              });
             });
-
-            const combined = Array.from(mergedMap.values()).sort(
-              (a, b) => (Number(b.timerSec || 0) - Number(a.timerSec || 0)) || (Number(b.meters || 0) - Number(a.meters || 0))
-            );
-            globalTopList = combined;
-            writeGlobalTop(combined);
-            renderMenuTopPreview();
-            refreshMenu();
+            mergeAndSortGlobalTop(docsList, false);
           },
-          () => {
-            updateSyncStatusBadge(false, 'Top Global Local');
-          }
+          () => {}
         );
       } catch (err) {
-        updateSyncStatusBadge(false, 'Top Global Local');
-        renderMenuTopPreview();
+        // Mantém sincronização REST pública ativa
       }
     }
 
@@ -871,7 +951,7 @@
             powerupLevels: { ...base.powerupLevels, ...(p.powerupLevels || {}) },
             achievements: { ...(p.achievements || {}) },
             unlockedChars: Array.isArray(p.unlockedChars) && p.unlockedChars.length ? p.unlockedChars : ['lucas'],
-            unlockedBiomes: Array.isArray(p.unlockedBiomes) && p.unlockedBiomes.length ? p.unlockedBiomes : ['city'],
+            unlockedBiomes: Array.isArray(p.unlockedBiomes) && p.unlockedBiomes.length ? p.unlockedBiomes : ['city_neon'],
             missions: { ...base.missions, ...(p.missions || {}) },
             settings: { ...base.settings, ...(p.settings || {}) },
             stats: { ...base.stats, ...(p.stats || {}) }
@@ -986,13 +1066,10 @@
     }
 
     async function recordScoreInGlobalTop(timerSec, meters, coins) {
-      const accountId = currentAccountKey || 'guest_player';
       const playerName = currentAccountKey ? saveData.displayName : 'Convidado';
+      const accountId = currentAccountKey || playerName.toLowerCase();
       const rankLabel = rankFromXp(saveData.xp).name;
       const charDef = CHARACTERS.find(c => c.id === saveData.selectedChar) || CHARACTERS[0];
-
-      const list = readGlobalTop();
-      const idx = list.findIndex(item => item && item.accountId === accountId);
 
       const newEntry = {
         accountId,
@@ -1005,25 +1082,10 @@
         updatedAt: Date.now()
       };
 
-      let bestEntry = newEntry;
-      if (idx >= 0) {
-        const prev = list[idx];
-        const isNewBest = newEntry.timerSec > Number(prev.timerSec || 0);
-        bestEntry = {
-          ...newEntry,
-          timerSec: Math.max(Number(prev.timerSec || 0), newEntry.timerSec),
-          meters: isNewBest ? newEntry.meters : Math.max(Number(prev.meters || 0), newEntry.meters),
-          coins: isNewBest ? newEntry.coins : Math.max(Number(prev.coins || 0), newEntry.coins)
-        };
-        list[idx] = bestEntry;
-      } else {
-        list.push(bestEntry);
-      }
+      const sorted = mergeAndSortGlobalTop([newEntry], false);
+      const bestEntry = sorted.find(e => e.accountId === accountId) || newEntry;
 
-      list.sort((a, b) => (Number(b.timerSec || 0) - Number(a.timerSec || 0)) || (Number(b.meters || 0) - Number(a.meters || 0)));
-      globalTopList = list;
-      writeGlobalTop(list);
-      renderMenuTopPreview();
+      await pushUniversalLeaderboard(sorted);
 
       if (cloudReady && cloudDb && cloudAuth && cloudAuth.currentUser) {
         try {
@@ -1031,7 +1093,7 @@
           const publicDocRef = doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'rush3d_global_top', safeDocId);
           await setDoc(publicDocRef, bestEntry, { merge: true });
         } catch (err) {
-          console.warn('Erro ao sincronizar no Top Global público:', err);
+          console.warn('Falha ao atualizar Top Global no Firestore:', err);
         }
       }
     }
@@ -1076,7 +1138,7 @@
     }
 
     // =======================================================================
-    // 4. PERSONAGENS 3D REALISTAS ESTILIZADOS (SEM PLACAS/BLOCOS FLUTUANTES)
+    // 4. PERSONAGENS 3D ARTICULADOS REALISTAS ESTILIZADOS (ZERO PLACAS/ITENS)
     // =======================================================================
     let modeView = 'menu';
     let runKind = 'normal';
@@ -1130,7 +1192,7 @@
     let coins = [];
     let pickups = [];
     let nextSegFrontZ = 14;
-    let currentBiome = saveData.selectedBiome || 'city';
+    let currentBiome = saveData.selectedBiome || 'city_neon';
     let passedObstaclesCount = 0;
     let grantThreeCoinsRow = false;
     let obstacleSpeedBoost = 0;
@@ -1151,7 +1213,7 @@
       return mesh;
     }
 
-    // Constrói personagem 3D realista estilizado e articulado sem nada flutuando acima
+    // Constrói personagem 3D realista estilizado e articulado sem nada acima ou ao redor
     function buildCharacter(charId) {
       const def = CHARACTERS.find(c => c.id === charId) || CHARACTERS[0];
       if (!scene || typeof THREE === 'undefined') return;
@@ -1164,23 +1226,19 @@
       const pivot = new THREE.Group();
       charGroup.add(pivot);
 
-      const torsoGeo = new THREE.CylinderGeometry(0.34, 0.3, 0.92, 18);
-      const torso = makeStandardMesh(torsoGeo, def.jacket, 0.52, 0.12);
+      const torso = makeStandardMesh(new THREE.CylinderGeometry(0.34, 0.3, 0.92, 18), def.jacket, 0.5, 0.14);
       torso.position.set(0, 1.38, 0);
       pivot.add(torso);
 
-      const chestGeo = new THREE.BoxGeometry(0.22, 0.72, 0.42);
-      const chest = makeStandardMesh(chestGeo, def.shirt, 0.65, 0.05);
+      const chest = makeStandardMesh(new THREE.BoxGeometry(0.22, 0.72, 0.42), def.shirt, 0.65, 0.05);
       chest.position.set(0, 1.4, -0.08);
       pivot.add(chest);
 
-      const pelvisGeo = new THREE.CylinderGeometry(0.29, 0.27, 0.26, 16);
-      const pelvis = makeStandardMesh(pelvisGeo, def.pants, 0.65, 0.08);
+      const pelvis = makeStandardMesh(new THREE.CylinderGeometry(0.29, 0.27, 0.26, 16), def.pants, 0.65, 0.08);
       pelvis.position.set(0, 0.86, 0);
       pivot.add(pelvis);
 
-      const neckGeo = new THREE.CylinderGeometry(0.11, 0.13, 0.2, 14);
-      const neck = makeStandardMesh(neckGeo, def.skin, 0.6, 0.04);
+      const neck = makeStandardMesh(new THREE.CylinderGeometry(0.11, 0.13, 0.2, 14), def.skin, 0.6, 0.04);
       neck.position.set(0, 1.9, 0);
       pivot.add(neck);
 
@@ -1198,12 +1256,56 @@
       hair.rotation.x = 0.18;
       headGroup.add(hair);
 
-      const eyeGeo = new THREE.SphereGeometry(0.038, 12, 12);
+      // Sobrancelhas, olhos e boca expressivos no rosto
+      const browGeo = new THREE.BoxGeometry(0.11, 0.028, 0.04);
+      const browL = makeStandardMesh(browGeo, def.hair, 0.6, 0.05);
+      browL.position.set(-0.11, 0.095, -0.29);
+      browL.rotation.z = -0.06;
+      const browR = makeStandardMesh(browGeo, def.hair, 0.6, 0.05);
+      browR.position.set(0.11, 0.095, -0.29);
+      browR.rotation.z = 0.06;
+
+      const eyeGeo = new THREE.SphereGeometry(0.04, 12, 12);
       const eyeL = makeStandardMesh(eyeGeo, 0x0f172a, 0.2, 0.1);
       eyeL.position.set(-0.11, 0.02, -0.29);
       const eyeR = makeStandardMesh(eyeGeo, 0x0f172a, 0.2, 0.1);
       eyeR.position.set(0.11, 0.02, -0.29);
-      headGroup.add(eyeL, eyeR);
+
+      const mouth = makeStandardMesh(new THREE.BoxGeometry(0.12, 0.025, 0.04), 0x7f1d1d, 0.5, 0.05);
+      mouth.position.set(0, -0.1, -0.29);
+
+      headGroup.add(browL, browR, eyeL, eyeR, mouth);
+
+      // Detalhes visuais distintos por personagem (boné, lenço, faixa, viseira, gola, capuz)
+      if (def.accentStyle === 'cap') {
+        const capCrown = makeStandardMesh(new THREE.SphereGeometry(0.34, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.52), def.accent, 0.55, 0.1);
+        capCrown.position.set(0, 0.06, 0.02);
+        const brim = makeStandardMesh(new THREE.BoxGeometry(0.46, 0.04, 0.28), def.accent, 0.55, 0.1);
+        brim.position.set(0, 0.08, -0.34);
+        brim.rotation.x = 0.12;
+        headGroup.add(capCrown, brim);
+      } else if (def.accentStyle === 'headband') {
+        const band = makeStandardMesh(new THREE.CylinderGeometry(0.335, 0.335, 0.08, 18, 1, true), def.accent, 0.5, 0.1);
+        band.position.set(0, 0.11, 0);
+        headGroup.add(band);
+      } else if (def.accentStyle === 'visor') {
+        const visor = makeStandardMesh(new THREE.BoxGeometry(0.52, 0.11, 0.12), def.accent, 0.15, 0.7, def.accent);
+        visor.position.set(0, 0.03, -0.29);
+        headGroup.add(visor);
+      } else if (def.accentStyle === 'hood') {
+        const hood = makeStandardMesh(new THREE.SphereGeometry(0.355, 18, 16, 0, Math.PI * 2, 0, Math.PI * 0.65), def.jacket, 0.65, 0.1);
+        hood.position.set(0, 0.03, 0.05);
+        headGroup.add(hood);
+      } else if (def.accentStyle === 'scarf') {
+        const scarf = makeStandardMesh(new THREE.TorusGeometry(0.24, 0.075, 10, 20), def.accent, 0.6, 0.08);
+        scarf.rotation.x = Math.PI / 2;
+        scarf.position.set(0, -0.32, 0);
+        pivot.add(scarf);
+      } else if (def.accentStyle === 'collar') {
+        const collar = makeStandardMesh(new THREE.CylinderGeometry(0.27, 0.33, 0.14, 16), def.accent, 0.4, 0.35, def.accent);
+        collar.position.set(0, 1.82, 0);
+        pivot.add(collar);
+      }
 
       pivot.add(headGroup);
 
@@ -1211,10 +1313,10 @@
         const shoulderPivot = new THREE.Group();
         shoulderPivot.position.set(sideSign * 0.43, 1.74, 0);
 
-        const shoulder = makeStandardMesh(new THREE.SphereGeometry(0.13, 14, 14), def.jacket, 0.52, 0.1);
+        const shoulder = makeStandardMesh(new THREE.SphereGeometry(0.13, 14, 14), def.jacket, 0.52, 0.12);
         shoulderPivot.add(shoulder);
 
-        const upperArm = makeStandardMesh(new THREE.CylinderGeometry(0.11, 0.095, 0.42, 14), def.jacket, 0.55, 0.1);
+        const upperArm = makeStandardMesh(new THREE.CylinderGeometry(0.11, 0.095, 0.42, 14), def.jacket, 0.55, 0.12);
         upperArm.position.set(0, -0.21, 0);
         shoulderPivot.add(upperArm);
 
@@ -1371,14 +1473,14 @@
 
       const sideSign = Math.abs(Math.floor(zFront / SEG_LEN)) % 2 === 0 ? -1 : 1;
       const propX = sideSign * (11.5 + (Math.abs(Math.floor(zFront)) % 6));
-      if (biome.id === 'city' || biome.id === 'futuristic') {
+      if (biome.id === 'city_neon' || biome.id === 'cyber_metro') {
         const bHeight = 6 + (Math.abs(Math.floor(zFront / SEG_LEN)) % 8);
         const bldg = makeStandardMesh(
           new THREE.BoxGeometry(4.6, bHeight, 4.6),
           biome.prop,
-          0.45,
-          0.35,
-          biome.id === 'futuristic' ? 0x0891b2 : 0x000000
+          0.42,
+          0.38,
+          biome.id === 'cyber_metro' ? 0x0891b2 : 0x1e1b4b
         );
         bldg.position.set(propX, bHeight / 2, midZ);
         group.add(bldg);
@@ -1433,7 +1535,7 @@
         wheels,
         lane,
         z: zPos,
-        trainSpeed: 2.2 + Math.random() * 1.3,
+        trainSpeed: 2.0 + Math.random() * 1.1,
         halfW: w * 0.44,
         halfD: d * 0.44,
         minY: 0,
@@ -1467,21 +1569,20 @@
         const p4 = makeStandardMesh(pGeo, 0x475569, 0.5, 0.5);
         p4.position.set(1.02, 1.57, 0.95);
         g.add(bar, p1, p2, p3, p4);
-      } else if (type === 'crate') {
+      } else if (type === 'low_block') {
         w = 1.9;
-        h = 1.6;
-        d = 1.9;
+        h = 1.15;
+        d = 1.85;
         const box = makeStandardMesh(new THREE.BoxGeometry(w, h, d), 0xb45309, 0.72, 0.1);
         box.position.set(0, h / 2, 0);
         g.add(box);
-      } else if (type === 'rock') {
-        w = 2.05;
-        h = 1.45;
-        d = 1.85;
-        const rock = makeStandardMesh(new THREE.DodecahedronGeometry(1.05, 1), 0x64748b, 0.85, 0.08);
-        rock.scale.set(1.0, 0.75, 0.92);
-        rock.position.set(0, h / 2, 0);
-        g.add(rock);
+      } else if (type === 'high_block') {
+        w = 1.95;
+        h = 1.75;
+        d = 1.9;
+        const box = makeStandardMesh(new THREE.BoxGeometry(w, h, d), 0x64748b, 0.65, 0.2);
+        box.position.set(0, h / 2, 0);
+        g.add(box);
       } else if (type === 'ramp') {
         w = 2.05;
         h = 1.35;
@@ -1581,11 +1682,12 @@
         if (Math.random() < obsChance) {
           const zSlot = frontZ - 11 - placed * 9.5;
           const r = Math.random();
-          if (r < 0.05 + diff * 0.03) addMovingTrain(slot, zSlot);
-          else if (r < 0.34) addObstacle(slot, zSlot, 'high_barrier');
-          else if (r < 0.58) addObstacle(slot, zSlot, 'crate');
-          else if (r < 0.81) addObstacle(slot, zSlot, 'rock');
-          else addObstacle(slot, zSlot, 'ramp');
+          if (r < 0.04 + diff * 0.025) addMovingTrain(slot, zSlot);
+          else if (r < 0.30) addObstacle(slot, zSlot, 'high_barrier');
+          else if (r < 0.52) addObstacle(slot, zSlot, 'low_block');
+          else if (r < 0.74) addObstacle(slot, zSlot, 'high_block');
+          else if (r < 0.90) addObstacle(slot, zSlot, 'ramp');
+          else addObstacle(slot, zSlot, 'barrier');
           placed++;
         }
       }
@@ -1621,7 +1723,7 @@
     function initWorld() {
       if (!scene || typeof THREE === 'undefined') return;
       ensureLightsAndSky();
-      applyBiome(saveData.selectedBiome || 'city');
+      applyBiome(saveData.selectedBiome || 'city_neon');
       resetEntities();
 
       for (let i = 0; i < SEG_COUNT; i++) {
@@ -1722,7 +1824,7 @@
     document.getElementById('pad-down').addEventListener('click', () => slideAction());
 
     // =======================================================================
-    // 6. FLUXO DE PARTIDA, CRONÔMETRO CONGELADO & RECORDES NO TOP GLOBAL
+    // 6. FLUXO DE PARTIDA, CRONÔMETRO SEM MOEDA CONGELADO & RECORDES
     // =======================================================================
     function toast(text) {
       const box = document.getElementById('toast-box');
@@ -1835,8 +1937,8 @@
       document.getElementById('go-info').textContent = runKind === 'training'
         ? 'Treino encerrado (sem alterar recordes).'
         : currentAccountKey
-          ? `Recorde de ${activeName} salvo e exibido no Top Global Público.`
-          : 'Dica: coloque seu Nome e Senha no menu para salvar seu recorde com seu nome!';
+          ? `Recorde de ${activeName} salvo e exibido no Top Global.`
+          : 'Dica: coloque seu Nome e Senha no menu para vincular seu recorde à sua conta!';
 
       refreshMenu();
       setOverlay('gameover');
@@ -1873,17 +1975,17 @@
       const overOneMinuteSec = Math.max(0, runState.elapsedTime - 60);
       if (overOneMinuteSec > 0 && !notifiedOneMinuteRush) {
         notifiedOneMinuteRush = true;
-        toast('01:00 alcançado! Velocidade acelerando!');
+        toast('01:00 alcançado! Velocidade acelerando forte!');
         playTone(760, 0.14, 'triangle', 0.065);
       }
 
       const afterMinuteRush = overOneMinuteSec > 0
-        ? (overOneMinuteSec * 0.72 + Math.pow(overOneMinuteSec * 0.28, 1.35))
+        ? (overOneMinuteSec * 0.85 + Math.pow(overOneMinuteSec * 0.34, 1.4))
         : 0;
 
       const progressBoost = runKind === 'training'
         ? Math.min(18, runState.meters * 0.008 + obstacleSpeedBoost + afterMinuteRush * 0.55)
-        : Math.min(56, runState.meters * 0.015 + obstacleSpeedBoost + Math.pow(Math.max(0, runState.meters - 80) * 0.009, 1.15) + afterMinuteRush);
+        : Math.min(62, runState.meters * 0.015 + obstacleSpeedBoost + Math.pow(Math.max(0, runState.meters - 80) * 0.009, 1.15) + afterMinuteRush);
       const multSpeed = powerTimers.speedboost > 0 ? 1.25 : (powerTimers.jetpack > 0 ? 1.14 : 1.0);
       runState.speed = (runState.baseSpeed + progressBoost) * multSpeed;
 
@@ -1937,7 +2039,7 @@
       player.phase += dt * (runState.speed * 0.75);
       if (charGroup && charRig.pivot) {
         charGroup.position.set(player.x, player.y, 0);
-        const swing = Math.sin(player.phase) * 0.8;
+        const swing = Math.sin(player.phase) * 0.82;
         if (charRig.armLPivot) charRig.armLPivot.rotation.x = swing;
         if (charRig.armRPivot) charRig.armRPivot.rotation.x = -swing;
         if (charRig.legLPivot) charRig.legLPivot.rotation.x = -swing;
@@ -2002,6 +2104,7 @@
             if (runState.coinTimer > runState.bestRunTimer) {
               runState.bestRunTimer = runState.coinTimer;
             }
+            toast(`SEM MOEDA congelado em ${runState.coinTimer.toFixed(1)}s`);
           }
           scene.remove(c.mesh);
           coins.splice(i, 1);
@@ -2338,16 +2441,17 @@
     }
 
     function openTopModal() {
+      pullUniversalLeaderboard();
       const localLatest = readGlobalTop();
       if (localLatest.length > globalTopList.length) {
         globalTopList = localLatest;
       }
-      openModal('TOP GLOBAL PÚBLICO — VISÍVEL PARA TODOS', (body) => {
-        if (globalTopList.length === 0) {
+      openModal('TOP GLOBAL — TODOS OS SITES & APARELHOS', (body) => {
+        if (!Array.isArray(globalTopList) || globalTopList.length === 0) {
           body.innerHTML = `
             <div class="glass-panel p-6 text-center space-y-3 border-cyan-400/30">
               <div class="font-display text-xl font-black text-cyan-300">TOP GLOBAL VAZIO</div>
-              <p class="text-sm text-slate-300">Nenhum recorde registrado ainda. Coloque seu Nome e Senha no menu e conclua uma corrida para exibir seu nome aqui para todos os visitantes!</p>
+              <p class="text-sm text-slate-300">Nenhum recorde registrado ainda. Entre com seu Nome e Senha e conclua uma corrida para publicar seu recorde no cronômetro SEM MOEDA.</p>
               <div class="grid grid-cols-3 gap-2.5 max-w-sm mx-auto pt-1">
                 <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
                   <div class="text-[10px] uppercase text-slate-400 font-bold">Recorde</div>
@@ -2368,7 +2472,7 @@
         }
 
         const sorted = [...globalTopList].sort((a, b) => (Number(b.timerSec || 0) - Number(a.timerSec || 0)) || (Number(b.meters || 0) - Number(a.meters || 0)));
-        const activeId = currentAccountKey || 'guest_player';
+        const activeId = currentAccountKey || 'convidado';
 
         body.innerHTML = `
           <div class="space-y-2.5">
