@@ -9,13 +9,12 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --glass-bg: rgba(10, 16, 30, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --accent-gold: #fbbf24;
-      --accent-cyan: #38bdf8;
+      --ink-dark: #020617;
+      --panel-bg: rgba(9, 15, 29, 0.86);
+      --panel-border: rgba(148, 163, 184, 0.25);
     }
 
     * {
@@ -49,16 +48,16 @@
       font-variant-numeric: tabular-nums;
     }
 
-    #game-root {
+    #game-viewport {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, #1e3a8a 0%, #090f1e 100%);
+      background: radial-gradient(circle at top, #172554 0%, #050a14 100%);
     }
 
-    #canvas-container {
+    #canvas-host {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -66,28 +65,28 @@
       z-index: 1;
     }
 
-    #canvas-container canvas {
+    #canvas-host canvas {
       display: block;
       width: 100%;
       height: 100%;
     }
 
     .glass-panel {
-      background: var(--glass-bg);
+      background: var(--panel-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      border: 1.5px solid var(--panel-border);
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       border-radius: 18px;
       pointer-events: auto;
     }
 
     .glass-chip {
-      background: rgba(10, 16, 30, 0.78);
+      background: rgba(9, 15, 29, 0.84);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.55);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.55);
       border-radius: 9999px;
       pointer-events: auto;
     }
@@ -95,22 +94,22 @@
     .action-btn {
       position: relative;
       pointer-events: auto !important;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.1s ease, box-shadow 0.12s ease, filter 0.15s ease;
       cursor: pointer;
     }
 
     .action-btn:hover:not(:disabled) {
-      filter: brightness(1.09);
+      filter: brightness(1.08);
       transform: translateY(-1px);
-      box-shadow: 0 9px 22px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      box-shadow: 0 12px 24px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
 
     .action-btn:active:not(:disabled) {
       transform: translateY(2px);
-      box-shadow: 0 3px 10px rgba(2, 6, 23, 0.55);
+      box-shadow: 0 4px 10px rgba(2, 6, 23, 0.55);
     }
 
     .action-btn:disabled {
@@ -120,27 +119,27 @@
 
     @keyframes pulseGold {
       0%, 100% {
-        box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.42), 0 0 22px rgba(245, 158, 11, 0.35), 0 8px 20px rgba(2, 6, 23, 0.75);
+        box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.38), 0 0 24px rgba(245, 158, 11, 0.34), 0 8px 20px rgba(2, 6, 23, 0.75);
       }
       50% {
-        box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.78), 0 0 30px rgba(251, 191, 36, 0.55), 0 8px 20px rgba(2, 6, 23, 0.75);
+        box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.72), 0 0 34px rgba(251, 191, 36, 0.52), 0 8px 20px rgba(2, 6, 23, 0.75);
       }
     }
 
-    .timer-running {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.92));
+    .timer-pill-running {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.92));
       border: 2px solid #fbbf24;
       border-radius: 16px;
       pointer-events: auto;
       animation: pulseGold 1.5s infinite ease-in-out;
     }
 
-    .timer-frozen {
-      background: linear-gradient(135deg, rgba(7, 50, 78, 0.95), rgba(15, 23, 42, 0.94));
+    .timer-pill-frozen {
+      background: linear-gradient(145deg, rgba(7, 50, 78, 0.95), rgba(15, 23, 42, 0.94));
       border: 2px solid #38bdf8;
       border-radius: 16px;
       pointer-events: auto;
-      box-shadow: 0 0 0 2.5px rgba(56, 189, 248, 0.48), 0 0 24px rgba(56, 189, 248, 0.45), 0 8px 20px rgba(2, 6, 23, 0.75);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45), 0 0 26px rgba(56, 189, 248, 0.42), 0 8px 20px rgba(2, 6, 23, 0.75);
     }
 
     .scroll-thin::-webkit-scrollbar {
@@ -149,29 +148,34 @@
     }
 
     .scroll-thin::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(15, 23, 42, 0.55);
       border-radius: 999px;
     }
 
     .scroll-thin::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.45);
+      background: rgba(100, 116, 139, 0.75);
       border-radius: 999px;
     }
   </style>
 </head>
 <body>
-  <div id="game-root">
-    <!-- Cena 3D / Fallback 2D -->
-    <div id="canvas-container"></div>
+  <div id="game-viewport">
+    <!-- Cena 3D Cinematográfica / Fallback 2D Automático -->
+    <div id="canvas-host"></div>
 
     <!-- =================================================================== -->
-    <!-- HUD DA PARTIDA (LIMPA, SEM PLACAS FLUTUANTES SOBRE O PERSONAGEM)     -->
+    <!-- HUD DA CORRIDA (LIMPA, SEM NENHUMA PLACA OU BARRA SOBRE O HERÓI)      -->
     <!-- =================================================================== -->
     <div id="hud-layer" class="hidden absolute inset-0 z-20 pointer-events-none p-2.5 sm:p-4 flex flex-col justify-between">
       <div class="space-y-1.5">
         <!-- Linha superior compacta -->
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <div class="glass-chip px-3 py-1 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="hud-player-tag" class="text-xs font-extrabold text-white truncate max-w-[110px]">Convidado</span>
+            </div>
+
             <div class="glass-chip px-3 py-1 flex items-center gap-1.5">
               <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Distância</span>
               <span id="hud-meters" class="font-display text-sm sm:text-base font-extrabold text-emerald-300 tabular-nums">0m</span>
@@ -191,34 +195,29 @@
             <div class="glass-chip px-3 py-1 flex items-center gap-1.5">
               <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Tempo</span>
               <span id="hud-run-clock" class="font-display text-sm sm:text-base font-extrabold text-white tabular-nums">00:00</span>
-              <span id="hud-rush-tag" class="hidden text-[10px] font-black px-1.5 py-0.5 rounded bg-rose-500 text-white">01:00+</span>
-            </div>
-
-            <div class="glass-chip px-3 py-1 hidden md:flex items-center gap-1.5">
-              <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Bioma</span>
-              <span id="hud-biome-name" class="text-xs font-bold text-amber-200">Metrópole Dourada</span>
+              <span id="hud-rush-tag" class="hidden text-[10px] font-black px-1.5 py-0.5 rounded bg-rose-500 text-white animate-pulse">01:00+</span>
             </div>
           </div>
 
           <div class="flex items-center gap-1.5 sm:gap-2">
-            <button id="hud-quick-restart" type="button" class="action-btn bg-emerald-500 text-slate-950 font-black text-xs px-3.5 py-1.5">
-              REINICIAR
+            <button id="hud-quick-restart" type="button" class="action-btn bg-emerald-500 text-slate-950 font-black text-xs px-3 py-1.5">
+              JOGAR
             </button>
-            <button id="hud-pause-btn" type="button" class="action-btn bg-amber-400 text-slate-950 font-black text-xs px-3.5 py-1.5">
+            <button id="hud-pause-btn" type="button" class="action-btn bg-amber-400 text-slate-950 font-black text-xs px-3 py-1.5">
               PAUSAR
             </button>
           </div>
         </div>
 
-        <!-- Cronômetro SEM MOEDA bem no topo da HUD: congela no valor exato ao pegar moeda -->
+        <!-- Cronômetro SEM MOEDA bem no topo da HUD: congela exatamente onde parou ao tocar em moeda -->
         <div class="flex justify-center pt-0.5">
-          <div id="coin-timer-box" class="timer-running px-4 py-1.5 flex items-center gap-2.5">
-            <div id="coin-timer-bar" class="w-1.5 h-6 rounded-full bg-amber-400"></div>
+          <div id="coin-timer-box" class="timer-pill-running px-4 py-1.5 flex items-center gap-3">
+            <div id="coin-timer-bar" class="w-1.5 h-7 rounded-full bg-amber-400"></div>
             <div class="flex items-center gap-2.5">
-              <span class="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-amber-300">
-                SEM MOEDA
+              <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                Sem Moeda
               </span>
-              <span id="coin-timer-val" class="font-display text-lg sm:text-2xl font-black text-white leading-none tabular-nums">0.0s</span>
+              <span id="coin-timer-val" class="font-display text-lg sm:text-2xl font-black text-white tabular-nums">0.0s</span>
               <span id="coin-timer-state" class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">
                 CONTANDO
               </span>
@@ -227,7 +226,7 @@
         </div>
       </div>
 
-      <!-- Controles virtuais opcionais por toque -->
+      <!-- Botões virtuais opcionais para toque -->
       <div id="touch-pad" class="hidden flex items-end justify-between gap-3 pb-1">
         <div class="flex items-center gap-2.5">
           <button id="pad-left" type="button" class="action-btn bg-slate-900/90 text-white font-black w-14 h-14 flex items-center justify-center text-xl">◀</button>
@@ -241,9 +240,9 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- MENU PRINCIPAL COM LOGIN / CADASTRO (NOME E SENHA) & TOP GLOBAL     -->
+    <!-- MENU DE ENTRADA COM LOGIN (NOME + SENHA) & TOP GLOBAL PÚBLICO       -->
     <!-- =================================================================== -->
-    <div id="menu-layer" class="absolute inset-0 z-10 flex flex-col justify-between p-4 sm:p-6 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-slate-950/70 overflow-y-auto scroll-thin">
+    <div id="menu-layer" class="absolute inset-0 z-10 flex flex-col justify-between p-4 sm:p-6 bg-gradient-to-t from-slate-950/92 via-slate-950/32 to-slate-950/72 overflow-y-auto scroll-thin">
       <!-- Barra superior de status -->
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
@@ -262,6 +261,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <div id="sync-status-chip" class="glass-chip px-3 py-1.5 text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+            <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="sync-status-text">Top Global Público</span>
+          </div>
           <div class="glass-chip px-3 py-1.5 text-xs font-semibold text-slate-200">
             Bioma: <span id="menu-biome" class="text-amber-300 font-bold">Metrópole Dourada</span>
           </div>
@@ -271,9 +274,9 @@
         </div>
       </div>
 
-      <!-- Conteúdo central: Título à esquerda + Conta/Login & Top Global rápido à direita -->
+      <!-- Conteúdo central: Título + Prévia do Top Global Público à esquerda | Conta/Login à direita -->
       <div class="my-auto py-3 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-        <div class="lg:col-span-6 space-y-2.5">
+        <div class="lg:col-span-6 space-y-3">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-bold uppercase tracking-wider">
             <span>✦</span> Corrida Infinita 3D Cinematográfica
           </div>
@@ -281,8 +284,24 @@
             RUSH 3D
           </h1>
           <p class="text-xs sm:text-sm text-slate-200 max-w-lg leading-relaxed">
-            Desvie de trens 3D e obstáculos, colete moedas douradas e tente sobreviver o máximo de tempo no cronômetro <strong class="text-amber-300">SEM MOEDA</strong>. Cada recorde da sua conta vai direto para o <strong class="text-cyan-300">Top Global</strong>.
+            Desvie das moedas para aumentar seu tempo no cronômetro <strong class="text-amber-300">SEM MOEDA</strong>. Ao tocar em uma moeda, o cronômetro congela e grava seu nome e recorde no <strong class="text-cyan-300">Top Global Público</strong>.
           </p>
+
+          <!-- Prévia Pública do Top Global visível para todos os visitantes do site -->
+          <div class="glass-panel p-3.5 max-w-md border-amber-400/30 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm">🏆</span>
+                <span class="font-display text-xs sm:text-sm font-extrabold text-amber-300 uppercase">Top Global Público</span>
+              </div>
+              <button id="btn-menu-top-preview" type="button" class="text-[11px] font-bold text-cyan-300 hover:underline cursor-pointer">
+                Ver ranking completo →
+              </button>
+            </div>
+            <div id="menu-top-preview-list" class="space-y-1.5 text-xs">
+              <div class="text-slate-400 py-1">Nenhum recorde publicado ainda</div>
+            </div>
+          </div>
         </div>
 
         <!-- Cartão de Autenticação (Nome + Senha) / Jogador Logado -->
@@ -292,16 +311,16 @@
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h2 class="font-display text-base sm:text-lg font-extrabold text-white">CONTA DO JOGADOR</h2>
-                <p class="text-[11px] text-slate-300">Entre ou crie sua conta para registrar recordes no Top Global.</p>
+                <p class="text-[11px] text-slate-300">Informe seu nome e senha para publicar seus recordes no Top Global do site.</p>
               </div>
-              <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+              <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0">
                 Top Global
               </span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label for="input-player-name" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Nome do Jogador</label>
+                <label for="input-player-name" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Seu Nome</label>
                 <input id="input-player-name" type="text" maxlength="18" placeholder="Ex: LucasRunner" autocomplete="username"
                   class="w-full px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
               </div>
@@ -324,44 +343,43 @@
             </div>
           </div>
 
-          <!-- Painel do Jogador Conectado -->
-          <div id="auth-logged-card" class="hidden glass-panel p-4 sm:p-5 max-w-md ml-auto space-y-3 border-emerald-400/35">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-400 text-slate-950 font-display font-black text-lg flex items-center justify-center shrink-0" id="logged-avatar-letter">
+          <!-- Cartão de Jogador Conectado -->
+          <div id="auth-logged-card" class="hidden glass-panel p-4 sm:p-5 max-w-md ml-auto space-y-3 border-emerald-400/40">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div id="logged-avatar" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 to-emerald-500 text-slate-950 font-display font-black text-lg flex items-center justify-center shrink-0">
                   L
                 </div>
                 <div class="min-w-0">
-                  <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">Jogador Conectado</div>
-                  <div id="logged-player-name" class="font-display text-base sm:text-lg font-extrabold text-white truncate">Lucas</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Conectado no Top Global</div>
+                  <div id="logged-player-name" class="font-display text-lg font-extrabold text-white truncate">Jogador</div>
                 </div>
               </div>
-              <button id="btn-auth-logout" type="button" class="action-btn bg-slate-800 text-rose-300 font-bold text-xs px-3 py-1.5">
+              <button id="btn-auth-logout" type="button" class="action-btn bg-slate-800 text-slate-200 font-bold text-xs px-3 py-2 shrink-0">
                 TROCAR CONTA
               </button>
             </div>
-
             <div class="grid grid-cols-3 gap-2 text-center">
               <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
                 <div class="text-[10px] uppercase text-slate-400 font-bold">Seu Recorde</div>
-                <div id="logged-best-timer" class="font-display text-sm font-black text-amber-300 tabular-nums">0.0s</div>
-              </div>
-              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
-                <div class="text-[10px] uppercase text-slate-400 font-bold">Distância</div>
-                <div id="logged-best-meters" class="font-display text-sm font-black text-cyan-300 tabular-nums">0m</div>
+                <div id="logged-best-timer" class="font-display text-sm font-extrabold text-amber-300 tabular-nums">0.0s</div>
               </div>
               <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
                 <div class="text-[10px] uppercase text-slate-400 font-bold">Posição Top</div>
-                <div id="logged-top-pos" class="font-display text-sm font-black text-emerald-300">—</div>
+                <div id="logged-top-pos" class="font-display text-sm font-extrabold text-cyan-300">#1</div>
+              </div>
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
+                <div class="text-[10px] uppercase text-slate-400 font-bold">Corridas</div>
+                <div id="logged-runs" class="font-display text-sm font-extrabold text-emerald-300 tabular-nums">0</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Grade de botões inferiores -->
+      <!-- Grade principal de ações do menu -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-        <button id="btn-play" type="button" class="action-btn bg-gradient-to-r from-emerald-400 to-green-500 text-slate-950 font-black py-3 px-3 text-sm sm:text-base col-span-2 sm:col-span-1">
+        <button id="btn-play" type="button" class="action-btn bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 font-black py-3 px-3 text-sm sm:text-base col-span-2 sm:col-span-1">
           ▶ JOGAR
         </button>
         <button id="btn-training" type="button" class="action-btn bg-cyan-400 text-slate-950 font-black py-3 px-3 text-sm">
@@ -373,16 +391,16 @@
         <button id="btn-shop" type="button" class="action-btn bg-amber-400 text-slate-950 font-black py-3 px-3 text-sm">
           🛒 LOJA
         </button>
-        <button id="btn-top" type="button" class="action-btn bg-purple-600 text-white font-bold py-3 px-3 text-sm">
+        <button id="btn-top" type="button" class="action-btn bg-purple-500 text-white font-bold py-3 px-3 text-sm">
           🏆 TOP GLOBAL
         </button>
         <button id="btn-achievements" type="button" class="action-btn bg-rose-500 text-white font-bold py-3 px-3 text-sm">
           🏅 CONQUISTAS
         </button>
-        <button id="btn-events" type="button" class="action-btn bg-teal-400 text-slate-950 font-black py-3 px-3 text-sm">
-          📅 MISSÕES
+        <button id="btn-events" type="button" class="action-btn bg-teal-500 text-slate-950 font-black py-3 px-3 text-sm">
+          📅 EVENTOS
         </button>
-        <button id="btn-settings" type="button" class="action-btn bg-slate-700 text-white font-bold py-3 px-3 text-sm">
+        <button id="btn-settings" type="button" class="action-btn bg-slate-800 text-white font-bold py-3 px-3 text-sm">
           ⚙ CONFIGURAÇÕES
         </button>
         <button id="btn-sound" type="button" class="action-btn bg-sky-500 text-slate-950 font-black py-3 px-3 text-sm col-span-2 sm:col-span-2 lg:col-span-2">
@@ -396,12 +414,12 @@
     <!-- =================================================================== -->
     <div id="pause-layer" class="hidden absolute inset-0 z-30 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
       <div class="glass-panel max-w-sm w-full p-6 text-center space-y-4">
-        <h2 class="font-display text-3xl font-black text-amber-300">PAUSADO</h2>
-        <p class="text-sm text-slate-300">Sua corrida está pausada.</p>
+        <h2 class="font-display text-2xl font-black text-amber-300">PAUSADO</h2>
+        <p class="text-sm text-slate-300">Corrida pausada.</p>
         <div class="flex flex-col gap-2.5">
-          <button id="btn-resume" type="button" class="action-btn bg-emerald-500 text-slate-950 font-black py-3">CONTINUAR</button>
+          <button id="btn-resume" type="button" class="action-btn bg-emerald-400 text-slate-950 font-black py-3">CONTINUAR</button>
           <button id="btn-restart-pause" type="button" class="action-btn bg-cyan-400 text-slate-950 font-black py-3">REINICIAR</button>
-          <button id="btn-menu-pause" type="button" class="action-btn bg-slate-700 text-white font-bold py-3">MENU PRINCIPAL</button>
+          <button id="btn-menu-pause" type="button" class="action-btn bg-slate-800 text-white font-bold py-3">MENU PRINCIPAL</button>
         </div>
       </div>
     </div>
@@ -412,12 +430,12 @@
     <div id="gameover-layer" class="hidden absolute inset-0 z-30 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
       <div class="glass-panel max-w-md w-full p-6 text-center space-y-4">
         <div class="inline-block px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-black uppercase">
-          Fim da Corrida
+          Fim da Partida
         </div>
-        <h2 class="font-display text-3xl font-black text-white">GAME OVER</h2>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-white">GAME OVER</h2>
         <div class="grid grid-cols-3 gap-2.5">
           <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3">
-            <div class="text-[10px] uppercase text-slate-400 font-bold">Sem Moeda</div>
+            <div class="text-[10px] uppercase text-slate-400 font-bold">Cronômetro</div>
             <div id="go-timer" class="font-display text-lg font-black text-amber-300 tabular-nums">0.0s</div>
           </div>
           <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3">
@@ -426,13 +444,13 @@
           </div>
           <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3">
             <div class="text-[10px] uppercase text-slate-400 font-bold">Dist / 🪙</div>
-            <div id="go-extra" class="font-display text-base font-black text-emerald-300 tabular-nums">0m • 0</div>
+            <div id="go-extra" class="font-display text-sm font-black text-emerald-300 tabular-nums mt-1">0m • 0</div>
           </div>
         </div>
-        <p id="go-info" class="text-xs text-slate-300">Recorde registrado no Top Global.</p>
+        <p id="go-info" class="text-xs text-slate-300">Seu nome e recorde foram atualizados no Top Global Público.</p>
         <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-          <button id="btn-retry" type="button" class="action-btn bg-emerald-500 text-slate-950 font-black py-3 flex-1">JOGAR NOVAMENTE</button>
-          <button id="btn-go-menu" type="button" class="action-btn bg-slate-700 text-white font-bold py-3 flex-1">MENU</button>
+          <button id="btn-retry" type="button" class="action-btn bg-emerald-400 text-slate-950 font-black py-3 flex-1">JOGAR NOVAMENTE</button>
+          <button id="btn-go-menu" type="button" class="action-btn bg-slate-800 text-white font-bold py-3 flex-1">MENU</button>
         </div>
       </div>
     </div>
@@ -442,8 +460,8 @@
     <!-- =================================================================== -->
     <div id="modal-layer" class="hidden absolute inset-0 z-40 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
       <div class="glass-panel max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
-        <div class="px-4 sm:px-6 py-3.5 border-b border-slate-700/70 flex items-center justify-between gap-3">
-          <h3 id="modal-title" class="font-display text-lg sm:text-2xl font-black text-cyan-300">MENU</h3>
+        <div class="px-4 sm:px-6 py-3.5 border-b border-slate-800 flex items-center justify-between gap-3">
+          <h3 id="modal-title" class="font-display text-lg sm:text-xl font-black text-cyan-300">MENU</h3>
           <button id="btn-modal-close" type="button" class="action-btn bg-rose-500 text-white font-black text-xs px-3 py-1.5">FECHAR ✕</button>
         </div>
         <div id="modal-body" class="p-4 sm:p-6 overflow-y-auto scroll-thin space-y-4 flex-1"></div>
@@ -451,12 +469,24 @@
     </div>
 
     <!-- Mensagem flutuante -->
-    <div id="toast-box" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 glass-chip px-4 py-2 text-xs sm:text-sm font-bold text-white border-emerald-400/50"></div>
+    <div id="toast-box" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 glass-chip px-4 py-2 text-xs sm:text-sm font-bold text-white border-emerald-400/60"></div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     // =======================================================================
-    // 1. CATÁLOGO DE PERSONAGENS REALISTAS ESTILIZADOS, BIOMAS & POWER-UPS
+    // CONFIGURAÇÃO DO TOP GLOBAL PÚBLICO PARA SEU SITE
+    // Se hospedar este arquivo fora deste ambiente (ex: Vercel, Netlify, GitHub Pages),
+    // cole abaixo o objeto firebaseConfig gratuito do seu projeto Firebase para que
+    // todos os visitantes do seu site compartilhem o mesmo Top Global em tempo real.
+    // =======================================================================
+    const CUSTOM_FIREBASE_CONFIG = null;
+
+    // =======================================================================
+    // 1. CATÁLOGO DE 10 PERSONAGENS REALISTAS ESTILIZADOS, 6 BIOMAS & 6 POWER-UPS
     // =======================================================================
     const ACCOUNTS_KEY = 'rush3d_accounts_db_v1';
     const SESSION_KEY = 'rush3d_active_session_v1';
@@ -467,16 +497,16 @@
     const SEG_COUNT = 16;
 
     const CHARACTERS = [
-      { id: 'lucas', name: 'Lucas', price: 0, jacket: 0x1d4ed8, shirt: 0xf8fafc, pants: 0x1e293b, skin: 0xf1c27d, hair: 0x271c19, shoes: 0xef4444, desc: 'Corredor urbano de jaqueta azul e tênis esportivo.' },
-      { id: 'maya', name: 'Maya', price: 250, jacket: 0xdb2777, shirt: 0xfef08a, pants: 0x1e1b4b, skin: 0xe0ac69, hair: 0x1c1917, shoes: 0x38bdf8, desc: 'Atleta ágil com jaqueta magenta e reflexos rápidos.' },
-      { id: 'kauan', name: 'Kauan', price: 450, jacket: 0x059669, shirt: 0x0f172a, pants: 0x334155, skin: 0x8d5524, hair: 0x090d16, shoes: 0xfbbf24, desc: 'Especialista em parkour de jaqueta esmeralda.' },
-      { id: 'sofia', name: 'Sofia', price: 700, jacket: 0x7c3aed, shirt: 0xf8fafc, pants: 0x0f172a, skin: 0xfad7b5, hair: 0x78350f, shoes: 0xf43f5e, desc: 'Velocista estilosa com visual violeta moderno.' },
-      { id: 'rafael', name: 'Rafael', price: 950, jacket: 0xdc2626, shirt: 0x1e293b, pants: 0x0f172a, skin: 0xc68642, hair: 0x18181b, shoes: 0xf8fafc, desc: 'Corredor de alta resistência com jaqueta vermelha.' },
-      { id: 'aurora', name: 'Aurora', price: 1200, jacket: 0x0284c7, shirt: 0xe0f2fe, pants: 0x1e3a8a, skin: 0xf1c27d, hair: 0xd97706, shoes: 0x22c55e, desc: 'Exploradora atlética com cabelos dourados.' },
-      { id: 'dante', name: 'Dante', price: 1500, jacket: 0x18181b, shirt: 0xf97316, pants: 0x27272a, skin: 0xe0ac69, hair: 0x3f3f46, shoes: 0xf97316, desc: 'Traje tático escuro com detalhes laranja neon.' },
-      { id: 'clara', name: 'Clara', price: 1800, jacket: 0xeab308, shirt: 0x0f172a, pants: 0x1e293b, skin: 0xfad7b5, hair: 0x451a03, shoes: 0x06b6d4, desc: 'Jaqueta solar dourada com tênis ciano.' },
-      { id: 'teo', name: 'Téo', price: 2200, jacket: 0x0d9488, shirt: 0xf8fafc, pants: 0x134e4a, skin: 0x8d5524, hair: 0x1c1917, shoes: 0xfacc15, desc: 'Corredor de trilhas com visual turquesa.' },
-      { id: 'nova', name: 'Nova', price: 2600, jacket: 0xf8fafc, shirt: 0x38bdf8, pants: 0x0f172a, skin: 0xf1c27d, hair: 0x6366f1, shoes: 0x38bdf8, desc: 'Traje futurista branco e azul ciano.' }
+      { id: 'lucas', name: 'Lucas', price: 0, skin: 0xf1c27d, hair: 0x1e293b, jacket: 0x2563eb, shirt: 0xf8fafc, pants: 0x0f172a, shoes: 0xef4444, desc: 'Atleta urbano com jaqueta azul esportiva e tênis vermelhos.' },
+      { id: 'maya', name: 'Maya', price: 250, skin: 0xd99b66, hair: 0x3f2305, jacket: 0xec4899, shirt: 0x1e293b, pants: 0x1e1b4b, shoes: 0x38bdf8, desc: 'Corredora ágil com jaqueta magenta e estilo parkour.' },
+      { id: 'kaito', name: 'Kaito', price: 450, skin: 0xf5cba7, hair: 0x090d16, jacket: 0x1e293b, shirt: 0xdc2626, pants: 0x111827, shoes: 0xfbbf24, desc: 'Especialista em velocidade com traje tático escuro.' },
+      { id: 'astra', name: 'Astra', price: 700, skin: 0xe0ac69, hair: 0xf8fafc, jacket: 0xf8fafc, shirt: 0x0284c7, pants: 0x334155, shoes: 0xf97316, desc: 'Piloto espacial com traje branco aerodinâmico.' },
+      { id: 'dante', name: 'Dante', price: 950, skin: 0xc68642, hair: 0x1c1917, jacket: 0x991b1b, shirt: 0xfbbf24, pants: 0x1c1917, shoes: 0xd97706, desc: 'Explorador de elite com casaco carmesim.' },
+      { id: 'valeria', name: 'Valéria', price: 1200, skin: 0xfad7b5, hair: 0xb45309, jacket: 0x059669, shirt: 0xfef08a, pants: 0x064e3b, shoes: 0xf8fafc, desc: 'Guardiã da floresta com equipamento verde esmeralda.' },
+      { id: 'orion', name: 'Órion', price: 1500, skin: 0x8d5524, hair: 0x090d16, jacket: 0x6d28d9, shirt: 0x38bdf8, pants: 0x1e1b4b, shoes: 0x22d3ee, desc: 'Corredor cibernético com jaqueta violeta.' },
+      { id: 'helena', name: 'Helena', price: 1800, skin: 0xf1c27d, hair: 0xd97706, jacket: 0xeab308, shirt: 0x0f172a, pants: 0x1e293b, shoes: 0xfacc15, desc: 'Campeã das pistas com traje dourado.' },
+      { id: 'rafael', name: 'Rafael', price: 2200, skin: 0xd2996c, hair: 0x27272a, jacket: 0x0d9488, shirt: 0xf8fafc, pants: 0x134e4a, shoes: 0x34d399, desc: 'Aventureiro profissional com conjunto turquesa.' },
+      { id: 'nova', name: 'Nova', price: 2600, skin: 0xe6b88a, hair: 0x6366f1, jacket: 0x0f172a, shirt: 0x22d3ee, pants: 0x020617, shoes: 0x818cf8, desc: 'Lenda futurista com traje obsidiana e detalhes neon.' }
     ];
 
     const BIOMES = [
@@ -485,130 +515,130 @@
         name: 'Metrópole Dourada',
         unlockMeters: 0,
         price: 0,
-        skyTop: 0x1e3a8a,
+        skyTop: 0x1d4ed8,
         fog: 0x60a5fa,
-        ground: 0x334155,
-        side: 0x1e293b,
+        ground: 0x1e293b,
+        side: 0x334155,
         prop: 0x475569,
         leaf: 0x16a34a,
         sun: 0xfde047,
-        ambient: 0.72,
-        sunInt: 1.25,
-        desc: 'Avenida ferroviária moderna sob luz dourada.'
+        ambient: 0.78,
+        sunInt: 1.2,
+        desc: 'Avenida moderna iluminada pelo pôr do sol.'
       },
       {
         id: 'forest',
-        name: 'Vale Verdejante',
+        name: 'Vale Esmeralda',
         unlockMeters: 150,
         price: 200,
-        skyTop: 0x0369a1,
+        skyTop: 0x0284c7,
         fog: 0x7dd3fc,
-        ground: 0x44403c,
+        ground: 0x3f2e21,
         side: 0x15803d,
         prop: 0x78350f,
         leaf: 0x22c55e,
         sun: 0xfef08a,
-        ambient: 0.78,
-        sunInt: 1.18,
-        desc: 'Trilhos cercados por árvores frondosas e gramados.'
+        ambient: 0.82,
+        sunInt: 1.15,
+        desc: 'Trilhos cercados por árvores e natureza.'
       },
       {
         id: 'desert',
         name: 'Cânion Solar',
         unlockMeters: 350,
         price: 400,
-        skyTop: 0xb45309,
-        fog: 0xfbbf24,
+        skyTop: 0xd97706,
+        fog: 0xfcd34d,
         ground: 0x92400e,
         side: 0xd97706,
-        prop: 0x15803d,
-        leaf: 0x166534,
+        prop: 0xb45309,
+        leaf: 0x15803d,
         sun: 0xfffbeb,
-        ambient: 0.84,
+        ambient: 0.88,
         sunInt: 1.3,
-        desc: 'Dunas douradas e rochas aquecidas pelo sol.'
+        desc: 'Dunas douradas e rochas sob sol intenso.'
       },
       {
         id: 'snow',
-        name: 'Alpe Nevado',
+        name: 'Picos Alpinos',
         unlockMeters: 600,
         price: 650,
-        skyTop: 0x0284c7,
+        skyTop: 0x0369a1,
         fog: 0xe0f2fe,
-        ground: 0x64748b,
+        ground: 0x475569,
         side: 0xf1f5f9,
-        prop: 0x475569,
-        leaf: 0xf8fafc,
+        prop: 0x64748b,
+        leaf: 0xe2e8f0,
         sun: 0xffffff,
-        ambient: 0.85,
-        sunInt: 1.12,
-        desc: 'Trilhos gelados entre pinheiros cobertos de neve.'
+        ambient: 0.86,
+        sunInt: 1.1,
+        desc: 'Montanhas nevadas com iluminação cristalina.'
       },
       {
         id: 'night',
-        name: 'Horizonte Noturno',
+        name: 'Baía Noturna',
         unlockMeters: 900,
         price: 900,
         skyTop: 0x020617,
         fog: 0x1e1b4b,
-        ground: 0x1e293b,
-        side: 0x0f172a,
+        ground: 0x0f172a,
+        side: 0x1e293b,
         prop: 0x334155,
-        leaf: 0x14532d,
+        leaf: 0x0f766e,
         sun: 0xe2e8f0,
-        ambient: 0.58,
-        sunInt: 0.85,
-        desc: 'Corrida sob o luar com iluminação suave.'
+        ambient: 0.62,
+        sunInt: 0.82,
+        desc: 'Céu estrelado com luzes da cidade.'
       },
       {
         id: 'futuristic',
-        name: 'Distrito Cyber',
+        name: 'Horizonte Cyber',
         unlockMeters: 1250,
         price: 1200,
         skyTop: 0x090d16,
         fog: 0x0e7490,
         ground: 0x0f172a,
-        side: 0x083344,
+        side: 0x0891b2,
         prop: 0x4f46e5,
         leaf: 0x22d3ee,
         sun: 0x38bdf8,
-        ambient: 0.76,
+        ambient: 0.8,
         sunInt: 1.2,
-        desc: 'Arquitetura moderna iluminada em azul ciano.'
+        desc: 'Arquitetura futurista com brilho ciano.'
       }
     ];
 
     const POWERUPS = [
-      { id: 'magnet', name: 'Ímã de Moedas', color: 0xef4444, duration: 8, cost: 200, desc: 'Atrai moedas douradas próximas automaticamente.' },
-      { id: 'superjump', name: 'Superpulo', color: 0x22c55e, duration: 8, cost: 200, desc: 'Aumenta a altura e alcance dos saltos.' },
-      { id: 'shield', name: 'Escudo Protetor', color: 0x38bdf8, duration: 10, cost: 250, desc: 'Absorve uma colisão durante a corrida.' },
-      { id: 'multiplier', name: 'Multiplicador 2X', color: 0xfbbf24, duration: 9, cost: 250, desc: 'Dobra o valor de cada moeda coletada.' },
-      { id: 'jetpack', name: 'Propulsor Aéreo', color: 0xf97316, duration: 6, cost: 350, desc: 'Voa acima dos trens e obstáculos.' },
-      { id: 'speedboost', name: 'Turbo Veloz', color: 0xa855f7, duration: 5, cost: 220, desc: 'Aumenta temporariamente a velocidade.' }
+      { id: 'magnet', name: 'Ímã de moedas', color: 0xef4444, duration: 8, cost: 200, desc: 'Atrai moedas redondas próximas.' },
+      { id: 'superjump', name: 'Superpulo', color: 0x22c55e, duration: 8, cost: 200, desc: 'Aumenta a altura do salto.' },
+      { id: 'shield', name: 'Escudo protetor', color: 0x38bdf8, duration: 10, cost: 250, desc: 'Bloqueia uma colisão.' },
+      { id: 'multiplier', name: 'Multiplicador de moedas', color: 0xfbbf24, duration: 9, cost: 250, desc: 'Dobra o valor das moedas coletadas.' },
+      { id: 'jetpack', name: 'Jetpack', color: 0xf97316, duration: 6, cost: 350, desc: 'Voa sobre trens e obstáculos.' },
+      { id: 'speedboost', name: 'Aumento temporário de velocidade', color: 0xa855f7, duration: 5, cost: 220, desc: 'Impulso extra de velocidade.' }
     ];
 
     const RANKS = [
       { minXp: 0, name: 'Corredor Iniciante' },
       { minXp: 250, name: 'Velocista Urbano' },
-      { minXp: 700, name: 'Mestre dos Trilhos' },
-      { minXp: 1500, name: 'Lenda da Pista' },
-      { minXp: 3000, name: 'Campeão Supremo' }
+      { minXp: 700, name: 'Mestre das Pistas' },
+      { minXp: 1500, name: 'Lenda do Asfalto' },
+      { minXp: 3000, name: 'Campeão Mundial' }
     ];
 
     const ACHIEVEMENTS = [
-      { id: 't10', name: '10s Sem Moeda', desc: 'Alcance 10.0s no cronômetro sem pegar moeda.', reward: 100, check: s => s.bestTimerSec >= 10 },
-      { id: 't25', name: 'Foco Total (25s)', desc: 'Alcance 25.0s no cronômetro sem pegar moeda.', reward: 250, check: s => s.bestTimerSec >= 25 },
+      { id: 't10', name: '10 Segundos Sem Moeda', desc: 'Alcance 10.0s no cronômetro sem pegar moeda.', reward: 100, check: s => s.bestTimerSec >= 10 },
+      { id: 't25', name: 'Foco Absoluto (25s)', desc: 'Alcance 25.0s no cronômetro sem pegar moeda.', reward: 250, check: s => s.bestTimerSec >= 25 },
       { id: 'c100', name: '100 Moedas', desc: 'Colete 100 moedas no total.', reward: 150, check: s => s.stats.totalCoins >= 100 },
-      { id: 'ch3', name: '3 Corredores', desc: 'Desbloqueie 3 personagens.', reward: 300, check: s => s.unlockedChars.length >= 3 },
+      { id: 'ch3', name: '3 Personagens', desc: 'Desbloqueie 3 personagens.', reward: 300, check: s => s.unlockedChars.length >= 3 },
       { id: 'bm3', name: '3 Biomas', desc: 'Desbloqueie 3 biomas.', reward: 300, check: s => s.unlockedBiomes.length >= 3 }
     ];
 
     // =======================================================================
-    // 2. SISTEMA DE CONTAS (NOME + SENHA), SESSÃO E TOP GLOBAL PERSISTENTE
+    // 2. SISTEMA DE CONTAS (NOME + SENHA) & TOP GLOBAL PÚBLICO
     // =======================================================================
-    function createFreshProfile(displayName = 'Convidado') {
+    function createFreshProfile(displayName) {
       return {
-        displayName,
+        displayName: displayName || 'Convidado',
         coins: 0,
         bestTimerSec: 0,
         bestMeters: 0,
@@ -646,28 +676,6 @@
       };
     }
 
-    function normalizeProfile(raw, fallbackName = 'Jogador') {
-      const base = createFreshProfile(fallbackName);
-      if (!raw || typeof raw !== 'object') return base;
-      const merged = {
-        ...base,
-        ...raw,
-        displayName: raw.displayName || fallbackName,
-        powerupLevels: { ...base.powerupLevels, ...(raw.powerupLevels || {}) },
-        achievements: { ...(raw.achievements || {}) },
-        unlockedChars: Array.isArray(raw.unlockedChars) && raw.unlockedChars.length ? raw.unlockedChars : ['lucas'],
-        unlockedBiomes: Array.isArray(raw.unlockedBiomes) && raw.unlockedBiomes.length ? raw.unlockedBiomes : ['city'],
-        missions: { ...base.missions, ...(raw.missions || {}) },
-        settings: { ...base.settings, ...(raw.settings || {}) },
-        stats: { ...base.stats, ...(raw.stats || {}) }
-      };
-      const today = new Date().toISOString().slice(0, 10);
-      if (merged.missions.day !== today) {
-        merged.missions = { day: today, coins: 0, meters: 0, powerups: 0, claimed: [false, false, false] };
-      }
-      return merged;
-    }
-
     function readAccountsDB() {
       try {
         const raw = localStorage.getItem(ACCOUNTS_KEY);
@@ -681,16 +689,14 @@
     function writeAccountsDB(db) {
       try {
         localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(db));
-      } catch (e) {
-        // Ignora erro de armazenamento
-      }
+      } catch (e) {}
     }
 
     function readGlobalTop() {
       try {
         const raw = localStorage.getItem(GLOBAL_TOP_KEY);
-        const list = raw ? JSON.parse(raw) : [];
-        return Array.isArray(list) ? list : [];
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
       } catch (e) {
         return [];
       }
@@ -699,8 +705,191 @@
     function writeGlobalTop(list) {
       try {
         localStorage.setItem(GLOBAL_TOP_KEY, JSON.stringify(list));
-      } catch (e) {
-        // Ignora erro de armazenamento
+      } catch (e) {}
+    }
+
+    let currentAccountKey = null;
+    let saveData = createFreshProfile('Convidado');
+    let globalTopList = readGlobalTop();
+
+    let cloudDb = null;
+    let cloudAuth = null;
+    let cloudReady = false;
+    let cloudAppId = 'rush-3d-site';
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function updateSyncStatusBadge(online, labelText) {
+      const dot = document.getElementById('sync-status-dot');
+      const txt = document.getElementById('sync-status-text');
+      if (dot) {
+        dot.className = online
+          ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse'
+          : 'w-2 h-2 rounded-full bg-amber-400';
+      }
+      if (txt) txt.textContent = labelText;
+    }
+
+    function renderMenuTopPreview() {
+      const container = document.getElementById('menu-top-preview-list');
+      if (!container) return;
+
+      const sorted = [...globalTopList].sort(
+        (a, b) => (Number(b.timerSec || 0) - Number(a.timerSec || 0)) || (Number(b.meters || 0) - Number(a.meters || 0))
+      );
+
+      if (sorted.length === 0) {
+        container.innerHTML = `
+          <div class="flex items-center justify-between text-slate-400 py-1">
+            <span>Nenhum recorde publicado ainda</span>
+            <span class="font-display font-bold text-amber-300">0.0s • 0m • 0 🪙</span>
+          </div>
+        `;
+        return;
+      }
+
+      const activeId = currentAccountKey || 'guest_player';
+      container.innerHTML = sorted.slice(0, 3).map((entry, idx) => {
+        const isMe = entry.accountId === activeId;
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉';
+        return `
+          <div class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 bg-slate-950/65 border ${isMe ? 'border-cyan-400/50' : 'border-slate-800/80'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <span>${medal}</span>
+              <span class="font-bold text-white truncate">${escapeHtml(entry.name || 'Jogador')}</span>
+              ${isMe ? '<span class="text-[9px] px-1.5 py-0.2 rounded bg-cyan-400/20 text-cyan-300 font-black">VOCÊ</span>' : ''}
+            </div>
+            <div class="shrink-0 font-display font-extrabold text-amber-300 tabular-nums">
+              ${Number(entry.timerSec || 0).toFixed(1)}s <span class="text-[10px] text-emerald-300 font-sans font-bold">(${Number(entry.meters || 0)}m)</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function initPublicLeaderboardCloud() {
+      try {
+        const rawConfig = typeof __firebase_config !== 'undefined'
+          ? JSON.parse(__firebase_config)
+          : CUSTOM_FIREBASE_CONFIG;
+
+        if (!rawConfig || !rawConfig.apiKey) {
+          updateSyncStatusBadge(false, 'Top Global Local');
+          renderMenuTopPreview();
+          return;
+        }
+
+        cloudAppId = typeof __app_id !== 'undefined' ? __app_id : 'rush-3d-site';
+        const app = initializeApp(rawConfig);
+        cloudAuth = getAuth(app);
+        cloudDb = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(cloudAuth, __initial_auth_token);
+        } else {
+          await signInAnonymously(cloudAuth);
+        }
+
+        if (!cloudAuth.currentUser) {
+          updateSyncStatusBadge(false, 'Top Global Local');
+          return;
+        }
+
+        cloudReady = true;
+        updateSyncStatusBadge(true, 'Top Global Público');
+
+        const publicCol = collection(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'rush3d_global_top');
+        onSnapshot(
+          publicCol,
+          (snapshot) => {
+            const mergedMap = new Map();
+            for (const localItem of readGlobalTop()) {
+              if (localItem && localItem.accountId) {
+                mergedMap.set(localItem.accountId, localItem);
+              }
+            }
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (!data || !data.name) return;
+              const id = data.accountId || docSnap.id;
+              const prev = mergedMap.get(id);
+              const timerVal = Number(data.timerSec || 0);
+              const metersVal = Number(data.meters || 0);
+              const coinsVal = Number(data.coins || 0);
+              if (!prev || timerVal >= Number(prev.timerSec || 0)) {
+                mergedMap.set(id, {
+                  accountId: id,
+                  name: String(data.name).slice(0, 20),
+                  timerSec: timerVal,
+                  meters: metersVal,
+                  coins: coinsVal,
+                  characterName: data.characterName || 'Lucas',
+                  rank: data.rank || 'Corredor Iniciante',
+                  updatedAt: Number(data.updatedAt || Date.now())
+                });
+              }
+            });
+
+            const combined = Array.from(mergedMap.values()).sort(
+              (a, b) => (Number(b.timerSec || 0) - Number(a.timerSec || 0)) || (Number(b.meters || 0) - Number(a.meters || 0))
+            );
+            globalTopList = combined;
+            writeGlobalTop(combined);
+            renderMenuTopPreview();
+            refreshMenu();
+          },
+          () => {
+            updateSyncStatusBadge(false, 'Top Global Local');
+          }
+        );
+      } catch (err) {
+        updateSyncStatusBadge(false, 'Top Global Local');
+        renderMenuTopPreview();
+      }
+    }
+
+    function restoreSession() {
+      try {
+        const activeKey = localStorage.getItem(SESSION_KEY);
+        if (!activeKey) return;
+        const db = readAccountsDB();
+        if (db[activeKey] && db[activeKey].profile) {
+          currentAccountKey = activeKey;
+          const base = createFreshProfile(db[activeKey].displayName);
+          const p = db[activeKey].profile;
+          saveData = {
+            ...base,
+            ...p,
+            displayName: db[activeKey].displayName || p.displayName || 'Jogador',
+            powerupLevels: { ...base.powerupLevels, ...(p.powerupLevels || {}) },
+            achievements: { ...(p.achievements || {}) },
+            unlockedChars: Array.isArray(p.unlockedChars) && p.unlockedChars.length ? p.unlockedChars : ['lucas'],
+            unlockedBiomes: Array.isArray(p.unlockedBiomes) && p.unlockedBiomes.length ? p.unlockedBiomes : ['city'],
+            missions: { ...base.missions, ...(p.missions || {}) },
+            settings: { ...base.settings, ...(p.settings || {}) },
+            stats: { ...base.stats, ...(p.stats || {}) }
+          };
+          const today = new Date().toISOString().slice(0, 10);
+          if (saveData.missions.day !== today) {
+            saveData.missions = { day: today, coins: 0, meters: 0, powerups: 0, claimed: [false, false, false] };
+          }
+        }
+      } catch (e) {}
+    }
+
+    function writeSave() {
+      if (!currentAccountKey) return;
+      const db = readAccountsDB();
+      if (db[currentAccountKey]) {
+        db[currentAccountKey].profile = saveData;
+        writeAccountsDB(db);
       }
     }
 
@@ -713,40 +902,94 @@
       return (h >>> 0).toString(16);
     }
 
-    let currentAccountKey = null; // null quando modo convidado
-    let saveData = createFreshProfile('Convidado');
-    let globalTopList = readGlobalTop();
-
-    function restoreSession() {
-      try {
-        const key = localStorage.getItem(SESSION_KEY);
-        if (!key) return;
-        const db = readAccountsDB();
-        if (db[key]) {
-          currentAccountKey = key;
-          saveData = normalizeProfile(db[key].profile, db[key].displayName);
-        }
-      } catch (e) {
-        // Ignora erro
+    function showAuthError(msg) {
+      const box = document.getElementById('auth-feedback');
+      if (!box) return;
+      if (!msg) {
+        box.classList.add('hidden');
+        box.textContent = '';
+        return;
       }
+      box.textContent = msg;
+      box.classList.remove('hidden');
     }
 
-    restoreSession();
+    function handleAccountLogin() {
+      const nameInput = document.getElementById('input-player-name');
+      const passInput = document.getElementById('input-player-pass');
+      const rawName = (nameInput.value || '').trim();
+      const rawPass = (passInput.value || '').trim();
 
-    function writeSave() {
-      if (!currentAccountKey) return;
+      if (rawName.length < 2) {
+        showAuthError('Digite um nome com pelo menos 2 caracteres.');
+        return;
+      }
+      if (rawPass.length < 3) {
+        showAuthError('Digite uma senha com pelo menos 3 caracteres.');
+        return;
+      }
+
+      const key = rawName.toLowerCase();
       const db = readAccountsDB();
-      if (db[currentAccountKey]) {
-        db[currentAccountKey].profile = saveData;
-        db[currentAccountKey].displayName = saveData.displayName;
+      const passHash = hashPassword(rawPass);
+
+      if (db[key]) {
+        if (db[key].passHash !== passHash) {
+          showAuthError('Senha incorreta para este nome de jogador.');
+          return;
+        }
+        currentAccountKey = key;
+        const base = createFreshProfile(db[key].displayName);
+        saveData = {
+          ...base,
+          ...(db[key].profile || {}),
+          displayName: db[key].displayName
+        };
+        toast(`Bem-vindo de volta, ${saveData.displayName}!`);
+      } else {
+        currentAccountKey = key;
+        saveData = createFreshProfile(rawName);
+        db[key] = {
+          displayName: rawName,
+          passHash,
+          profile: saveData
+        };
         writeAccountsDB(db);
+        toast(`Conta criada para ${rawName}! Seus recordes irão para o Top Global.`);
       }
+
+      localStorage.setItem(SESSION_KEY, key);
+      showAuthError('');
+      passInput.value = '';
+      buildCharacter(saveData.selectedChar);
+      applyBiome(saveData.selectedBiome);
+      refreshMenu();
     }
 
-    function recordScoreInGlobalTop(timerSec, meters, coins) {
+    function handleGuestMode() {
+      currentAccountKey = null;
+      localStorage.removeItem(SESSION_KEY);
+      saveData = createFreshProfile('Convidado');
+      showAuthError('');
+      buildCharacter(saveData.selectedChar);
+      applyBiome(saveData.selectedBiome);
+      refreshMenu();
+      toast('Jogando como Convidado');
+    }
+
+    function handleLogout() {
+      currentAccountKey = null;
+      localStorage.removeItem(SESSION_KEY);
+      saveData = createFreshProfile('Convidado');
+      refreshMenu();
+      toast('Você saiu da conta');
+    }
+
+    async function recordScoreInGlobalTop(timerSec, meters, coins) {
       const accountId = currentAccountKey || 'guest_player';
       const playerName = currentAccountKey ? saveData.displayName : 'Convidado';
       const rankLabel = rankFromXp(saveData.xp).name;
+      const charDef = CHARACTERS.find(c => c.id === saveData.selectedChar) || CHARACTERS[0];
 
       const list = readGlobalTop();
       const idx = list.findIndex(item => item && item.accountId === accountId);
@@ -757,26 +1000,40 @@
         timerSec: Number(timerSec.toFixed(1)),
         meters: Math.floor(meters),
         coins: Math.floor(coins),
+        characterName: charDef.name,
         rank: rankLabel,
         updatedAt: Date.now()
       };
 
+      let bestEntry = newEntry;
       if (idx >= 0) {
         const prev = list[idx];
         const isNewBest = newEntry.timerSec > Number(prev.timerSec || 0);
-        list[idx] = {
+        bestEntry = {
           ...newEntry,
           timerSec: Math.max(Number(prev.timerSec || 0), newEntry.timerSec),
           meters: isNewBest ? newEntry.meters : Math.max(Number(prev.meters || 0), newEntry.meters),
           coins: isNewBest ? newEntry.coins : Math.max(Number(prev.coins || 0), newEntry.coins)
         };
+        list[idx] = bestEntry;
       } else {
-        list.push(newEntry);
+        list.push(bestEntry);
       }
 
       list.sort((a, b) => (Number(b.timerSec || 0) - Number(a.timerSec || 0)) || (Number(b.meters || 0) - Number(a.meters || 0)));
       globalTopList = list;
       writeGlobalTop(list);
+      renderMenuTopPreview();
+
+      if (cloudReady && cloudDb && cloudAuth && cloudAuth.currentUser) {
+        try {
+          const safeDocId = accountId.replace(/[^a-z0-9_-]/gi, '_').slice(0, 48) || 'player';
+          const publicDocRef = doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'rush3d_global_top', safeDocId);
+          await setDoc(publicDocRef, bestEntry, { merge: true });
+        } catch (err) {
+          console.warn('Erro ao sincronizar no Top Global público:', err);
+        }
+      }
     }
 
     function rankFromXp(xp) {
@@ -792,7 +1049,7 @@
     }
 
     // =======================================================================
-    // 3. ÁUDIO SINTETIZADO (WEB AUDIO API)
+    // 3. ÁUDIO WEB AUDIO API
     // =======================================================================
     let audioCtx = null;
 
@@ -815,16 +1072,14 @@
         gain.connect(audioCtx.destination);
         osc.start();
         osc.stop(audioCtx.currentTime + dur);
-      } catch (e) {
-        // Sem áudio
-      }
+      } catch (e) {}
     }
 
     // =======================================================================
-    // 4. ESTADO DA PARTIDA, PERSONAGENS 3D REALISTAS ESTILIZADOS & CENA 3D
+    // 4. PERSONAGENS 3D REALISTAS ESTILIZADOS (SEM PLACAS/BLOCOS FLUTUANTES)
     // =======================================================================
-    let modeView = 'menu'; // 'menu' | 'playing' | 'paused' | 'gameover'
-    let runKind = 'normal'; // 'normal' | 'training'
+    let modeView = 'menu';
+    let runKind = 'normal';
 
     const player = {
       lane: 1,
@@ -881,17 +1136,14 @@
     let obstacleSpeedBoost = 0;
     let notifiedOneMinuteRush = false;
 
-    function createStandardMat(colorHex, roughness = 0.55, metalness = 0.1, emissiveHex = 0x000000, emissiveIntensity = 0.25) {
-      return new THREE.MeshStandardMaterial({
+    function makeStandardMesh(geo, colorHex, roughness = 0.55, metalness = 0.1, emissiveHex = 0x000000) {
+      const mat = new THREE.MeshStandardMaterial({
         color: colorHex,
-        roughness,
-        metalness,
         emissive: emissiveHex,
-        emissiveIntensity: emissiveHex ? emissiveIntensity : 0
+        roughness,
+        metalness
       });
-    }
-
-    function applyShadows(mesh) {
+      const mesh = new THREE.Mesh(geo, mat);
       if (saveData.settings.quality === 'high') {
         mesh.castShadow = true;
         mesh.receiveShadow = true;
@@ -899,9 +1151,8 @@
       return mesh;
     }
 
-    // Constrói personagem 3D realista estilizado com proporções anatômicas suaves
-    // e zero placas, blocos ou textos acima/em volta do personagem
-    function buildRealisticCharacter(charId) {
+    // Constrói personagem 3D realista estilizado e articulado sem nada flutuando acima
+    function buildCharacter(charId) {
       const def = CHARACTERS.find(c => c.id === charId) || CHARACTERS[0];
       if (!scene || typeof THREE === 'undefined') return;
 
@@ -913,149 +1164,97 @@
       const pivot = new THREE.Group();
       charGroup.add(pivot);
 
-      const skinMat = createStandardMat(def.skin, 0.52, 0.04);
-      const hairMat = createStandardMat(def.hair, 0.68, 0.05);
-      const jacketMat = createStandardMat(def.jacket, 0.45, 0.12);
-      const shirtMat = createStandardMat(def.shirt, 0.6, 0.05);
-      const pantsMat = createStandardMat(def.pants, 0.58, 0.08);
-      const shoeMat = createStandardMat(def.shoes, 0.35, 0.18);
-      const soleMat = createStandardMat(0xf8fafc, 0.45, 0.1);
-
-      // Quadril e tronco articulados
-      const hips = applyShadows(new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.3, 0.26, 18), pantsMat));
-      hips.scale.set(1.18, 1, 0.85);
-      hips.position.set(0, 0.96, 0);
-      pivot.add(hips);
-
-      const torso = applyShadows(new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.28, 0.72, 20), jacketMat));
-      torso.scale.set(1.18, 1, 0.82);
-      torso.position.set(0, 1.44, 0);
+      const torsoGeo = new THREE.CylinderGeometry(0.34, 0.3, 0.92, 18);
+      const torso = makeStandardMesh(torsoGeo, def.jacket, 0.52, 0.12);
+      torso.position.set(0, 1.38, 0);
       pivot.add(torso);
 
-      // Camisa interna frontal e gola
-      const chestShirt = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.66, 0.08), shirtMat);
-      chestShirt.position.set(0, 1.44, -0.27);
-      pivot.add(chestShirt);
+      const chestGeo = new THREE.BoxGeometry(0.22, 0.72, 0.42);
+      const chest = makeStandardMesh(chestGeo, def.shirt, 0.65, 0.05);
+      chest.position.set(0, 1.4, -0.08);
+      pivot.add(chest);
 
-      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.045, 10, 20), jacketMat);
-      collar.rotation.x = Math.PI / 2;
-      collar.position.set(0, 1.81, 0);
-      pivot.add(collar);
+      const pelvisGeo = new THREE.CylinderGeometry(0.29, 0.27, 0.26, 16);
+      const pelvis = makeStandardMesh(pelvisGeo, def.pants, 0.65, 0.08);
+      pelvis.position.set(0, 0.86, 0);
+      pivot.add(pelvis);
 
-      // Pescoço e cabeça anatômica arredondada
-      const neck = applyShadows(new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.18, 16), skinMat));
-      neck.position.set(0, 1.88, 0);
+      const neckGeo = new THREE.CylinderGeometry(0.11, 0.13, 0.2, 14);
+      const neck = makeStandardMesh(neckGeo, def.skin, 0.6, 0.04);
+      neck.position.set(0, 1.9, 0);
       pivot.add(neck);
 
       const headGroup = new THREE.Group();
-      headGroup.position.set(0, 2.22, 0);
+      headGroup.position.set(0, 2.24, 0);
+
+      const headGeo = new THREE.SphereGeometry(0.32, 22, 22);
+      headGeo.scale(0.92, 1.06, 0.96);
+      const head = makeStandardMesh(headGeo, def.skin, 0.58, 0.04);
+      headGroup.add(head);
+
+      const hairGeo = new THREE.SphereGeometry(0.335, 20, 18, 0, Math.PI * 2, 0, Math.PI * 0.58);
+      const hair = makeStandardMesh(hairGeo, def.hair, 0.75, 0.05);
+      hair.position.set(0, 0.03, 0.02);
+      hair.rotation.x = 0.18;
+      headGroup.add(hair);
+
+      const eyeGeo = new THREE.SphereGeometry(0.038, 12, 12);
+      const eyeL = makeStandardMesh(eyeGeo, 0x0f172a, 0.2, 0.1);
+      eyeL.position.set(-0.11, 0.02, -0.29);
+      const eyeR = makeStandardMesh(eyeGeo, 0x0f172a, 0.2, 0.1);
+      eyeR.position.set(0.11, 0.02, -0.29);
+      headGroup.add(eyeL, eyeR);
+
       pivot.add(headGroup);
 
-      const cranium = applyShadows(new THREE.Mesh(new THREE.SphereGeometry(0.31, 24, 24), skinMat));
-      cranium.scale.set(0.94, 1.06, 0.98);
-      headGroup.add(cranium);
+      function buildArm(sideSign) {
+        const shoulderPivot = new THREE.Group();
+        shoulderPivot.position.set(sideSign * 0.43, 1.74, 0);
 
-      // Orelhas
-      const earGeo = new THREE.SphereGeometry(0.065, 12, 12);
-      const earL = new THREE.Mesh(earGeo, skinMat);
-      earL.position.set(-0.29, -0.02, 0.02);
-      const earR = new THREE.Mesh(earGeo, skinMat);
-      earR.position.set(0.29, -0.02, 0.02);
-      headGroup.add(earL, earR);
+        const shoulder = makeStandardMesh(new THREE.SphereGeometry(0.13, 14, 14), def.jacket, 0.52, 0.1);
+        shoulderPivot.add(shoulder);
 
-      // Cabelo esculpido rente à cabeça (sem volume exagerado para cima)
-      const hairCap = applyShadows(new THREE.Mesh(
-        new THREE.SphereGeometry(0.322, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.58),
-        hairMat
-      ));
-      hairCap.rotation.x = 0.22;
-      hairCap.position.set(0, 0.02, 0.03);
-      headGroup.add(hairCap);
+        const upperArm = makeStandardMesh(new THREE.CylinderGeometry(0.11, 0.095, 0.42, 14), def.jacket, 0.55, 0.1);
+        upperArm.position.set(0, -0.21, 0);
+        shoulderPivot.add(upperArm);
 
-      // Olhos expressivos e sobrancelhas (voltados para -Z, direção da pista)
-      const eyeWhiteGeo = new THREE.SphereGeometry(0.048, 14, 14);
-      const pupilGeo = new THREE.SphereGeometry(0.026, 12, 12);
-      const whiteMat = createStandardMat(0xffffff, 0.2, 0.05);
-      const pupilMat = createStandardMat(0x0f172a, 0.15, 0.1);
+        const foreArm = makeStandardMesh(new THREE.CylinderGeometry(0.09, 0.08, 0.36, 14), def.skin, 0.6, 0.05);
+        foreArm.position.set(0, -0.56, -0.04);
+        foreArm.rotation.x = -0.22;
+        shoulderPivot.add(foreArm);
 
-      const eyeWL = new THREE.Mesh(eyeWhiteGeo, whiteMat);
-      eyeWL.position.set(-0.11, 0.02, -0.28);
-      const pupilL = new THREE.Mesh(pupilGeo, pupilMat);
-      pupilL.position.set(-0.11, 0.02, -0.315);
+        const hand = makeStandardMesh(new THREE.SphereGeometry(0.085, 12, 12), def.skin, 0.6, 0.05);
+        hand.position.set(0, -0.75, -0.08);
+        shoulderPivot.add(hand);
 
-      const eyeWR = new THREE.Mesh(eyeWhiteGeo, whiteMat);
-      eyeWR.position.set(0.11, 0.02, -0.28);
-      const pupilR = new THREE.Mesh(pupilGeo, pupilMat);
-      pupilR.position.set(0.11, 0.02, -0.315);
-
-      const browGeo = new THREE.BoxGeometry(0.09, 0.022, 0.03);
-      const browL = new THREE.Mesh(browGeo, hairMat);
-      browL.position.set(-0.11, 0.085, -0.29);
-      const browR = new THREE.Mesh(browGeo, hairMat);
-      browR.position.set(0.11, 0.085, -0.29);
-
-      headGroup.add(eyeWL, pupilL, eyeWR, pupilR, browL, browR);
-
-      // Braços articulados com ombros, antebraços e mãos
-      function createArm(sideSign) {
-        const armPivot = new THREE.Group();
-        armPivot.position.set(sideSign * 0.48, 1.72, 0);
-
-        const shoulder = applyShadows(new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 16), jacketMat));
-        armPivot.add(shoulder);
-
-        const upperArm = applyShadows(new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.095, 0.36, 16), jacketMat));
-        upperArm.position.set(0, -0.18, 0);
-        armPivot.add(upperArm);
-
-        const forearm = applyShadows(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.075, 0.34, 16), skinMat));
-        forearm.position.set(0, -0.5, -0.04);
-        forearm.rotation.x = -0.22;
-        armPivot.add(forearm);
-
-        const hand = applyShadows(new THREE.Mesh(new THREE.SphereGeometry(0.082, 14, 14), skinMat));
-        hand.position.set(0, -0.68, -0.08);
-        armPivot.add(hand);
-
-        return armPivot;
+        return shoulderPivot;
       }
 
-      const armLPivot = createArm(-1);
-      const armRPivot = createArm(1);
+      const armLPivot = buildArm(-1);
+      const armRPivot = buildArm(1);
       pivot.add(armLPivot, armRPivot);
 
-      // Pernas articuladas com coxas, canelas e tênis esportivos detalhados
-      function createLeg(sideSign) {
-        const legPivot = new THREE.Group();
-        legPivot.position.set(sideSign * 0.18, 0.88, 0);
+      function buildLeg(sideSign) {
+        const hipPivot = new THREE.Group();
+        hipPivot.position.set(sideSign * 0.17, 0.82, 0);
 
-        const thigh = applyShadows(new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.125, 0.42, 16), pantsMat));
-        thigh.position.set(0, -0.2, 0);
-        legPivot.add(thigh);
+        const thigh = makeStandardMesh(new THREE.CylinderGeometry(0.14, 0.115, 0.42, 14), def.pants, 0.65, 0.08);
+        thigh.position.set(0, -0.21, 0);
+        hipPivot.add(thigh);
 
-        const knee = new THREE.Mesh(new THREE.SphereGeometry(0.122, 14, 14), pantsMat);
-        knee.position.set(0, -0.41, 0);
-        legPivot.add(knee);
+        const shin = makeStandardMesh(new THREE.CylinderGeometry(0.11, 0.09, 0.38, 14), def.pants, 0.65, 0.08);
+        shin.position.set(0, -0.58, 0.02);
+        hipPivot.add(shin);
 
-        const calf = applyShadows(new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.095, 0.38, 16), pantsMat));
-        calf.position.set(0, -0.6, 0.02);
-        legPivot.add(calf);
+        const shoe = makeStandardMesh(new THREE.BoxGeometry(0.22, 0.14, 0.38), def.shoes, 0.45, 0.15);
+        shoe.position.set(0, -0.78, -0.05);
+        hipPivot.add(shoe);
 
-        // Tênis esportivo
-        const shoeUpper = applyShadows(new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.13, 0.42), shoeMat));
-        shoeUpper.position.set(0, -0.8, -0.06);
-        const shoeSole = new THREE.Mesh(new THREE.BoxGeometry(0.23, 0.05, 0.44), soleMat);
-        shoeSole.position.set(0, -0.86, -0.06);
-        const shoeToe = new THREE.Mesh(new THREE.SphereGeometry(0.105, 14, 12), shoeMat);
-        shoeToe.scale.set(1.02, 0.65, 1.1);
-        shoeToe.position.set(0, -0.8, -0.25);
-
-        legPivot.add(shoeUpper, shoeSole, shoeToe);
-        return legPivot;
+        return hipPivot;
       }
 
-      const legLPivot = createLeg(-1);
-      const legRPivot = createLeg(1);
+      const legLPivot = buildLeg(-1);
+      const legRPivot = buildLeg(1);
       pivot.add(legLPivot, legRPivot);
 
       charRig = {
@@ -1074,53 +1273,43 @@
     function ensureLightsAndSky() {
       if (!scene || typeof THREE === 'undefined') return;
       if (!ambientLight) {
-        ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+        ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
         scene.add(ambientLight);
       }
       if (!hemiLight) {
-        hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x1e293b, 0.55);
+        hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 0.6);
         scene.add(hemiLight);
       }
       if (!sunLight) {
         sunLight = new THREE.DirectionalLight(0xfffbeb, 1.25);
-        sunLight.position.set(22, 34, -18);
+        sunLight.position.set(20, 32, -16);
         if (saveData.settings.quality === 'high') {
           sunLight.castShadow = true;
           sunLight.shadow.mapSize.width = 1024;
           sunLight.shadow.mapSize.height = 1024;
-          sunLight.shadow.camera.near = 2;
-          sunLight.shadow.camera.far = 140;
-          const d = 32;
-          sunLight.shadow.camera.left = -d;
-          sunLight.shadow.camera.right = d;
-          sunLight.shadow.camera.top = d;
-          sunLight.shadow.camera.bottom = -d;
         }
         scene.add(sunLight);
       }
       if (!sunSphere) {
-        sunSphere = new THREE.Mesh(
-          new THREE.SphereGeometry(6.5, 24, 24),
-          createStandardMat(0xfde047, 0.2, 0.0, 0xfbbf24, 0.85)
-        );
-        sunSphere.position.set(28, 28, -135);
+        sunSphere = makeStandardMesh(new THREE.SphereGeometry(6.5, 24, 24), 0xfde047, 0.2, 0.1, 0xf59e0b);
+        sunSphere.castShadow = false;
+        sunSphere.position.set(24, 24, -125);
         scene.add(sunSphere);
       }
       if (!cloudsGroup) {
         cloudsGroup = new THREE.Group();
-        const cloudMat = createStandardMat(0xf8fafc, 0.9, 0.0);
-        for (let i = 0; i < 12; i++) {
+        for (let i = 0; i < 10; i++) {
           const cloud = new THREE.Group();
-          const puff1 = new THREE.Mesh(new THREE.SphereGeometry(2.4, 16, 14), cloudMat);
-          puff1.scale.set(1.6, 0.75, 1.1);
-          const puff2 = new THREE.Mesh(new THREE.SphereGeometry(1.9, 16, 14), cloudMat);
-          puff2.position.set(2.3, 0.4, 0.2);
-          const puff3 = new THREE.Mesh(new THREE.SphereGeometry(1.7, 16, 14), cloudMat);
-          puff3.position.set(-2.1, 0.25, -0.2);
-          cloud.add(puff1, puff2, puff3);
+          const c1 = makeStandardMesh(new THREE.SphereGeometry(2.4, 14, 14), 0xf8fafc, 0.9, 0.02);
+          c1.scale.set(1.8, 0.75, 1.1);
+          const c2 = makeStandardMesh(new THREE.SphereGeometry(1.8, 14, 14), 0xe2e8f0, 0.9, 0.02);
+          c2.position.set(2.1, 0.35, 0.2);
+          c1.castShadow = false;
+          c2.castShadow = false;
+          cloud.add(c1, c2);
           cloud.position.set(
-            (i % 2 === 0 ? -1 : 1) * (15 + (i * 6) % 28),
-            16 + (i % 4) * 3.5,
+            (i % 2 === 0 ? -1 : 1) * (15 + (i * 5) % 24),
+            16 + (i % 4) * 3,
             -25 - i * 24
           );
           cloudsGroup.add(cloud);
@@ -1142,15 +1331,10 @@
         sunLight.color.setHex(biome.sun);
         sunLight.intensity = biome.sunInt;
       }
-      if (sunSphere) {
-        sunSphere.material.color.setHex(biome.sun);
-        sunSphere.material.emissive.setHex(biome.sun);
-      }
+      if (sunSphere) sunSphere.material.color.setHex(biome.sun);
 
-      const menuLabel = document.getElementById('menu-biome');
-      if (menuLabel) menuLabel.textContent = biome.name;
-      const hudLabel = document.getElementById('hud-biome-name');
-      if (hudLabel) hudLabel.textContent = biome.name;
+      const label = document.getElementById('menu-biome');
+      if (label) label.textContent = biome.name;
     }
 
     function createSegment(zFront, biomeId) {
@@ -1159,97 +1343,51 @@
       group.position.set(0, 0, zFront);
       const midZ = -SEG_LEN / 2;
 
-      // Leito ferroviário e acostamentos
-      const road = applyShadows(new THREE.Mesh(
-        new THREE.BoxGeometry(13.6, 1.2, SEG_LEN + 0.2),
-        createStandardMat(biome.ground, 0.85, 0.05)
-      ));
+      const road = makeStandardMesh(new THREE.BoxGeometry(13.5, 1.2, SEG_LEN + 0.2), biome.ground, 0.82, 0.12);
       road.position.set(0, -0.6, midZ);
       group.add(road);
 
-      const curbL = new THREE.Mesh(
-        new THREE.BoxGeometry(0.6, 0.32, SEG_LEN + 0.2),
-        createStandardMat(0x94a3b8, 0.6, 0.15)
-      );
-      curbL.position.set(-7.1, 0.12, midZ);
-      const curbR = curbL.clone();
-      curbR.position.set(7.1, 0.12, midZ);
-      group.add(curbL, curbR);
-
-      const leftSide = applyShadows(new THREE.Mesh(
-        new THREE.BoxGeometry(26, 1.2, SEG_LEN + 0.2),
-        createStandardMat(biome.side, 0.88, 0.04)
-      ));
-      leftSide.position.set(-20.4, -0.6, midZ);
-      const rightSide = leftSide.clone();
-      rightSide.position.set(20.4, -0.6, midZ);
+      const leftSide = makeStandardMesh(new THREE.BoxGeometry(22, 1.2, SEG_LEN + 0.2), biome.side, 0.85, 0.08);
+      leftSide.position.set(-17.75, -0.6, midZ);
+      const rightSide = makeStandardMesh(new THREE.BoxGeometry(22, 1.2, SEG_LEN + 0.2), biome.side, 0.85, 0.08);
+      rightSide.position.set(17.75, -0.6, midZ);
       group.add(leftSide, rightSide);
 
-      // Trilhos metálicos e dormentes
-      const railMat = createStandardMat(0xe2e8f0, 0.28, 0.78);
-      const tieMat = createStandardMat(0x5c3a21, 0.85, 0.05);
-
       for (const lx of LANE_XS) {
-        const rL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, SEG_LEN + 0.2), railMat);
-        rL.position.set(lx - 0.65, 0.07, midZ);
-        const rR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, SEG_LEN + 0.2), railMat);
-        rR.position.set(lx + 0.65, 0.07, midZ);
+        const rL = makeStandardMesh(new THREE.CylinderGeometry(0.06, 0.06, SEG_LEN + 0.2, 8), 0xcbd5e1, 0.35, 0.75);
+        rL.rotation.x = Math.PI / 2;
+        rL.position.set(lx - 0.65, 0.06, midZ);
+        const rR = makeStandardMesh(new THREE.CylinderGeometry(0.06, 0.06, SEG_LEN + 0.2, 8), 0xcbd5e1, 0.35, 0.75);
+        rR.rotation.x = Math.PI / 2;
+        rR.position.set(lx + 0.65, 0.06, midZ);
         group.add(rL, rR);
 
-        for (let tz = -2; tz > -SEG_LEN; tz -= 2.6) {
-          const tie = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.09, 0.42), tieMat);
+        for (let tz = -2; tz > -SEG_LEN; tz -= 3) {
+          const tie = makeStandardMesh(new THREE.BoxGeometry(1.75, 0.1, 0.45), 0x78350f, 0.85, 0.05);
           tie.position.set(lx, 0.02, tz);
           group.add(tie);
         }
       }
 
-      // Cenário lateral detalhado conforme o bioma
       const sideSign = Math.abs(Math.floor(zFront / SEG_LEN)) % 2 === 0 ? -1 : 1;
-      const propX = sideSign * (12.2 + (Math.abs(Math.floor(zFront)) % 6));
-
+      const propX = sideSign * (11.5 + (Math.abs(Math.floor(zFront)) % 6));
       if (biome.id === 'city' || biome.id === 'futuristic') {
         const bHeight = 6 + (Math.abs(Math.floor(zFront / SEG_LEN)) % 8);
-        const bldg = applyShadows(new THREE.Mesh(
-          new THREE.BoxGeometry(4.8, bHeight, 4.8),
-          createStandardMat(
-            biome.prop,
-            0.45,
-            0.25,
-            biome.id === 'futuristic' ? 0x06b6d4 : 0x1e293b,
-            biome.id === 'futuristic' ? 0.35 : 0.15
-          )
-        ));
+        const bldg = makeStandardMesh(
+          new THREE.BoxGeometry(4.6, bHeight, 4.6),
+          biome.prop,
+          0.45,
+          0.35,
+          biome.id === 'futuristic' ? 0x0891b2 : 0x000000
+        );
         bldg.position.set(propX, bHeight / 2, midZ);
         group.add(bldg);
-
-        // Faixa luminosa de janela
-        const winBand = new THREE.Mesh(
-          new THREE.BoxGeometry(4.9, 0.35, 4.9),
-          createStandardMat(0xfef08a, 0.2, 0.1, biome.id === 'futuristic' ? 0x22d3ee : 0xfbbf24, 0.7)
-        );
-        winBand.position.set(propX, bHeight * 0.68, midZ);
-        group.add(winBand);
       } else {
-        // Árvore orgânica estilizada com tronco cilíndrico e copa arredondada
-        const trunk = applyShadows(new THREE.Mesh(
-          new THREE.CylinderGeometry(0.32, 0.45, 2.5, 12),
-          createStandardMat(0x78350f, 0.85, 0.04)
-        ));
-        trunk.position.set(propX, 1.25, midZ);
-
-        const crown1 = applyShadows(new THREE.Mesh(
-          new THREE.SphereGeometry(1.85, 16, 16),
-          createStandardMat(biome.leaf, 0.75, 0.05)
-        ));
-        crown1.position.set(propX, 3.4, midZ);
-
-        const crown2 = new THREE.Mesh(
-          new THREE.SphereGeometry(1.3, 14, 14),
-          createStandardMat(biome.leaf, 0.75, 0.05)
-        );
-        crown2.position.set(propX + 0.85, 2.9, midZ + 0.5);
-
-        group.add(trunk, crown1, crown2);
+        const trunk = makeStandardMesh(new THREE.CylinderGeometry(0.35, 0.5, 2.4, 12), 0x78350f, 0.85, 0.05);
+        trunk.position.set(propX, 1.2, midZ);
+        const canopy = makeStandardMesh(new THREE.SphereGeometry(1.85, 16, 16), biome.leaf, 0.78, 0.05);
+        canopy.position.set(propX, 3.3, midZ);
+        group.add(trunk, canopy);
       }
 
       scene.add(group);
@@ -1260,65 +1398,34 @@
       const g = new THREE.Group();
       g.position.set(LANE_XS[lane], 0, zPos);
 
-      const w = 2.18;
+      const w = 2.15;
       const h = 3.45;
-      const d = 10.6;
+      const d = 10.4;
 
-      const hull = applyShadows(new THREE.Mesh(
-        new THREE.BoxGeometry(w, h, d),
-        createStandardMat(0xb91c1c, 0.32, 0.42)
-      ));
-      hull.position.set(0, h / 2 + 0.12, 0);
-
-      // Frente aerodinâmica inclinada
-      const nose = applyShadows(new THREE.Mesh(
-        new THREE.CylinderGeometry(w * 0.48, w * 0.52, h * 0.92, 16),
-        createStandardMat(0x991b1b, 0.3, 0.45)
-      ));
-      nose.scale.set(1.02, 1, 0.55);
-      nose.position.set(0, h / 2 + 0.12, d / 2 - 0.1);
-
-      const windshield = new THREE.Mesh(
-        new THREE.BoxGeometry(w * 0.76, 0.95, 0.2),
-        createStandardMat(0x0f172a, 0.12, 0.85, 0x38bdf8, 0.25)
-      );
-      windshield.position.set(0, h * 0.72, d / 2 + 0.38);
-
-      const stripe = new THREE.Mesh(
-        new THREE.BoxGeometry(w + 0.08, 0.42, d + 0.04),
-        createStandardMat(0xfbbf24, 0.28, 0.35, 0xd97706, 0.25)
-      );
-      stripe.position.set(0, 1.08, 0);
-
-      const roof = new THREE.Mesh(
-        new THREE.CylinderGeometry(w * 0.5, w * 0.5, d, 16, 1, false, 0, Math.PI),
-        createStandardMat(0x1e293b, 0.4, 0.4)
-      );
-      roof.rotation.z = Math.PI / 2;
-      roof.rotation.y = Math.PI / 2;
-      roof.position.set(0, h + 0.1, 0);
-
-      const headLight = new THREE.Mesh(
-        new THREE.SphereGeometry(0.28, 14, 14),
-        createStandardMat(0xfef08a, 0.15, 0.1, 0xfacc15, 0.9)
-      );
-      headLight.position.set(0, 1.55, d / 2 + 0.46);
+      const hull = makeStandardMesh(new THREE.BoxGeometry(w, h, d), 0xdc2626, 0.35, 0.45);
+      hull.position.set(0, h / 2 + 0.1, 0);
+      const cab = makeStandardMesh(new THREE.BoxGeometry(w - 0.12, 1.15, 2.2), 0x991b1b, 0.35, 0.45);
+      cab.position.set(0, h + 0.72, d * 0.24);
+      const stripe = makeStandardMesh(new THREE.BoxGeometry(w + 0.08, 0.42, d + 0.04), 0xfbbf24, 0.3, 0.5, 0xd97706);
+      stripe.position.set(0, 1.05, 0);
+      const roof = makeStandardMesh(new THREE.BoxGeometry(w + 0.18, 0.32, d + 0.18), 0x1e293b, 0.45, 0.4);
+      roof.position.set(0, h + 0.25, 0);
+      const lamp = makeStandardMesh(new THREE.SphereGeometry(0.32, 14, 14), 0xfef08a, 0.15, 0.2, 0xfacc15);
+      lamp.position.set(0, 1.65, d / 2 + 0.08);
 
       const wheels = [];
-      const wheelGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.18, 16);
-      wheelGeo.rotateZ(Math.PI / 2);
-      const wheelMat = createStandardMat(0x0f172a, 0.35, 0.7);
-
-      for (const wz of [-3.6, -1.2, 1.2, 3.6]) {
-        const wL = new THREE.Mesh(wheelGeo, wheelMat);
-        wL.position.set(-w / 2 - 0.02, 0.3, wz);
-        const wR = new THREE.Mesh(wheelGeo, wheelMat);
-        wR.position.set(w / 2 + 0.02, 0.3, wz);
+      for (const wz of [-3.5, -1.2, 1.2, 3.5]) {
+        const wGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.22, 14);
+        wGeo.rotateZ(Math.PI / 2);
+        const wL = makeStandardMesh(wGeo, 0x0f172a, 0.4, 0.7);
+        wL.position.set(-w / 2 - 0.04, 0.32, wz);
+        const wR = makeStandardMesh(wGeo, 0x0f172a, 0.4, 0.7);
+        wR.position.set(w / 2 + 0.04, 0.32, wz);
         g.add(wL, wR);
         wheels.push(wL, wR);
       }
 
-      g.add(hull, nose, windshield, stripe, roof, headLight);
+      g.add(hull, cab, stripe, roof, lamp);
       scene.add(g);
 
       obstacles.push({
@@ -1326,11 +1433,11 @@
         wheels,
         lane,
         z: zPos,
-        trainSpeed: 2.3 + Math.random() * 1.4,
+        trainSpeed: 2.2 + Math.random() * 1.3,
         halfW: w * 0.44,
         halfD: d * 0.44,
         minY: 0,
-        maxY: h + 0.95
+        maxY: h + 1.25
       });
     }
 
@@ -1348,66 +1455,46 @@
         h = 1.75;
         d = 2.4;
         minY = 1.35;
-        const bar = applyShadows(new THREE.Mesh(
-          new THREE.BoxGeometry(w, h, d),
-          createStandardMat(0xeab308, 0.4, 0.25)
-        ));
+        const bar = makeStandardMesh(new THREE.BoxGeometry(w, h, d), 0xeab308, 0.45, 0.25);
         bar.position.set(0, minY + h / 2, 0);
-
-        const postMat = createStandardMat(0x475569, 0.45, 0.55);
-        const postGeo = new THREE.CylinderGeometry(0.13, 0.13, 3.15, 12);
-        const p1 = new THREE.Mesh(postGeo, postMat);
+        const pGeo = new THREE.CylinderGeometry(0.14, 0.14, 3.15, 12);
+        const p1 = makeStandardMesh(pGeo, 0x475569, 0.5, 0.5);
         p1.position.set(-1.02, 1.57, -0.95);
-        const p2 = new THREE.Mesh(postGeo, postMat);
+        const p2 = makeStandardMesh(pGeo, 0x475569, 0.5, 0.5);
         p2.position.set(1.02, 1.57, -0.95);
-        const p3 = new THREE.Mesh(postGeo, postMat);
+        const p3 = makeStandardMesh(pGeo, 0x475569, 0.5, 0.5);
         p3.position.set(-1.02, 1.57, 0.95);
-        const p4 = new THREE.Mesh(postGeo, postMat);
+        const p4 = makeStandardMesh(pGeo, 0x475569, 0.5, 0.5);
         p4.position.set(1.02, 1.57, 0.95);
         g.add(bar, p1, p2, p3, p4);
       } else if (type === 'crate') {
         w = 1.9;
         h = 1.6;
         d = 1.9;
-        const box = applyShadows(new THREE.Mesh(
-          new THREE.BoxGeometry(w, h, d),
-          createStandardMat(0xb45309, 0.72, 0.08)
-        ));
+        const box = makeStandardMesh(new THREE.BoxGeometry(w, h, d), 0xb45309, 0.72, 0.1);
         box.position.set(0, h / 2, 0);
-        const band = new THREE.Mesh(
-          new THREE.BoxGeometry(w + 0.06, 0.22, d + 0.06),
-          createStandardMat(0x334155, 0.4, 0.6)
-        );
-        band.position.set(0, h * 0.5, 0);
-        g.add(box, band);
+        g.add(box);
       } else if (type === 'rock') {
         w = 2.05;
         h = 1.45;
         d = 1.85;
-        const rock = applyShadows(new THREE.Mesh(
-          new THREE.DodecahedronGeometry(1.05, 1),
-          createStandardMat(0x64748b, 0.88, 0.05)
-        ));
-        rock.scale.set(1.05, 0.75, 0.95);
-        rock.position.set(0, 0.72, 0);
+        const rock = makeStandardMesh(new THREE.DodecahedronGeometry(1.05, 1), 0x64748b, 0.85, 0.08);
+        rock.scale.set(1.0, 0.75, 0.92);
+        rock.position.set(0, h / 2, 0);
         g.add(rock);
       } else if (type === 'ramp') {
         w = 2.05;
         h = 1.35;
         d = 2.6;
-        const rampMat = createStandardMat(0xf59e0b, 0.42, 0.25);
-        const s1 = applyShadows(new THREE.Mesh(new THREE.BoxGeometry(w, 0.45, 0.9), rampMat));
+        const s1 = makeStandardMesh(new THREE.BoxGeometry(w, 0.45, 0.9), 0xd97706, 0.5, 0.2);
         s1.position.set(0, 0.225, 0.85);
-        const s2 = applyShadows(new THREE.Mesh(new THREE.BoxGeometry(w, 0.9, 0.9), rampMat));
+        const s2 = makeStandardMesh(new THREE.BoxGeometry(w, 0.9, 0.9), 0xeab308, 0.5, 0.2);
         s2.position.set(0, 0.45, 0);
-        const s3 = applyShadows(new THREE.Mesh(new THREE.BoxGeometry(w, 1.35, 0.9), rampMat));
+        const s3 = makeStandardMesh(new THREE.BoxGeometry(w, 1.35, 0.9), 0xfacc15, 0.5, 0.2);
         s3.position.set(0, 0.675, -0.85);
         g.add(s1, s2, s3);
       } else {
-        const bar = applyShadows(new THREE.Mesh(
-          new THREE.BoxGeometry(w, h, d),
-          createStandardMat(0xf97316, 0.45, 0.2)
-        ));
+        const bar = makeStandardMesh(new THREE.BoxGeometry(w, h, d), 0xf97316, 0.45, 0.25);
         bar.position.set(0, h / 2, 0);
         g.add(bar);
       }
@@ -1428,19 +1515,13 @@
 
     function addRoundCoin(lane, xPos, yPos, zPos) {
       const grp = new THREE.Group();
-      const ringGeo = new THREE.CylinderGeometry(0.52, 0.52, 0.16, 26);
+      const ringGeo = new THREE.CylinderGeometry(0.52, 0.52, 0.16, 24);
       ringGeo.rotateX(Math.PI / 2);
-      const outer = new THREE.Mesh(
-        ringGeo,
-        createStandardMat(0xfbbf24, 0.2, 0.82, 0xd97706, 0.35)
-      );
+      const outer = makeStandardMesh(ringGeo, 0xfbbf24, 0.2, 0.82, 0xd97706);
 
-      const coreGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.2, 22);
+      const coreGeo = new THREE.CylinderGeometry(0.35, 0.35, 0.2, 20);
       coreGeo.rotateX(Math.PI / 2);
-      const inner = new THREE.Mesh(
-        coreGeo,
-        createStandardMat(0xfef08a, 0.16, 0.72, 0xfacc15, 0.45)
-      );
+      const inner = makeStandardMesh(coreGeo, 0xfef08a, 0.16, 0.72, 0xfacc15);
 
       grp.add(outer, inner);
       grp.position.set(xPos, yPos, zPos);
@@ -1480,10 +1561,7 @@
 
     function addPickup(lane, zPos) {
       const def = POWERUPS[Math.floor(Math.random() * POWERUPS.length)];
-      const mesh = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.68, 0),
-        createStandardMat(def.color, 0.2, 0.65, def.color, 0.55)
-      );
+      const mesh = makeStandardMesh(new THREE.OctahedronGeometry(0.75, 0), def.color, 0.25, 0.5, def.color);
       mesh.position.set(LANE_XS[lane], 1.35, zPos);
       scene.add(mesh);
       pickups.push({ id: def.id, name: def.name, mesh, lane, z: zPos });
@@ -1503,7 +1581,7 @@
         if (Math.random() < obsChance) {
           const zSlot = frontZ - 11 - placed * 9.5;
           const r = Math.random();
-          if (r < 0.055 + diff * 0.03) addMovingTrain(slot, zSlot);
+          if (r < 0.05 + diff * 0.03) addMovingTrain(slot, zSlot);
           else if (r < 0.34) addObstacle(slot, zSlot, 'high_barrier');
           else if (r < 0.58) addObstacle(slot, zSlot, 'crate');
           else if (r < 0.81) addObstacle(slot, zSlot, 'rock');
@@ -1564,7 +1642,7 @@
       const next = Math.max(0, Math.min(2, player.lane + delta));
       if (next !== player.lane) {
         player.lane = next;
-        playTone(340, 0.06, 'sine', 0.045);
+        playTone(340, 0.06, 'sine', 0.05);
       }
     }
 
@@ -1579,7 +1657,7 @@
         player.sliding = false;
         player.slideTimer = 0;
         player.vy = powerTimers.superjump > 0 ? 15.8 : 11.8;
-        playTone(480, 0.09, 'sine', 0.05);
+        playTone(480, 0.09, 'sine', 0.055);
       }
     }
 
@@ -1590,7 +1668,7 @@
       }
       player.sliding = true;
       player.slideTimer = 0.65;
-      playTone(230, 0.07, 'triangle', 0.045);
+      playTone(230, 0.07, 'triangle', 0.05);
     }
 
     window.addEventListener('keydown', (e) => {
@@ -1617,16 +1695,16 @@
     let touchX = 0;
     let touchY = 0;
     let touchTracking = false;
-    const rootEl = document.getElementById('game-root');
+    const viewportEl = document.getElementById('game-viewport');
 
-    rootEl.addEventListener('touchstart', (e) => {
+    viewportEl.addEventListener('touchstart', (e) => {
       if (!e.touches || !e.touches.length) return;
       touchX = e.touches[0].clientX;
       touchY = e.touches[0].clientY;
       touchTracking = true;
     }, { passive: true });
 
-    rootEl.addEventListener('touchend', (e) => {
+    viewportEl.addEventListener('touchend', (e) => {
       if (!touchTracking || !e.changedTouches || !e.changedTouches.length) return;
       touchTracking = false;
       if (modeView !== 'playing') return;
@@ -1644,104 +1722,7 @@
     document.getElementById('pad-down').addEventListener('click', () => slideAction());
 
     // =======================================================================
-    // 6. AUTENTICAÇÃO NO MENU DE ENTRADA (NOME + SENHA)
-    // =======================================================================
-    function showAuthFeedback(msg) {
-      const el = document.getElementById('auth-feedback');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove('hidden');
-    }
-
-    function hideAuthFeedback() {
-      const el = document.getElementById('auth-feedback');
-      if (el) el.classList.add('hidden');
-    }
-
-    function handleAuthSubmit() {
-      hideAuthFeedback();
-      const nameInput = document.getElementById('input-player-name');
-      const passInput = document.getElementById('input-player-pass');
-      const rawName = (nameInput.value || '').trim();
-      const rawPass = (passInput.value || '').trim();
-
-      if (rawName.length < 2) {
-        showAuthFeedback('Digite um nome de jogador com pelo menos 2 caracteres.');
-        return;
-      }
-      if (rawPass.length < 3) {
-        showAuthFeedback('Digite uma senha com pelo menos 3 caracteres.');
-        return;
-      }
-
-      const key = rawName.toLowerCase();
-      const passHash = hashPassword(rawPass);
-      const db = readAccountsDB();
-
-      if (db[key]) {
-        if (db[key].passwordHash !== passHash) {
-          showAuthFeedback('Senha incorreta para este nome de jogador.');
-          playTone(170, 0.16, 'sawtooth', 0.05);
-          return;
-        }
-        currentAccountKey = key;
-        saveData = normalizeProfile(db[key].profile, db[key].displayName);
-        localStorage.setItem(SESSION_KEY, key);
-        passInput.value = '';
-        buildRealisticCharacter(saveData.selectedChar);
-        initWorld();
-        refreshMenu();
-        toast(`Bem-vindo de volta, ${saveData.displayName}!`);
-        playTone(620, 0.12, 'triangle', 0.06);
-      } else {
-        const fresh = createFreshProfile(rawName);
-        db[key] = {
-          displayName: rawName,
-          passwordHash: passHash,
-          profile: fresh
-        };
-        writeAccountsDB(db);
-        currentAccountKey = key;
-        saveData = fresh;
-        localStorage.setItem(SESSION_KEY, key);
-        passInput.value = '';
-        buildRealisticCharacter(saveData.selectedChar);
-        initWorld();
-        refreshMenu();
-        toast(`Conta criada para ${rawName}!`);
-        playTone(720, 0.14, 'triangle', 0.06);
-      }
-    }
-
-    function handleLogoutAccount() {
-      currentAccountKey = null;
-      localStorage.removeItem(SESSION_KEY);
-      saveData = createFreshProfile('Convidado');
-      buildRealisticCharacter(saveData.selectedChar);
-      initWorld();
-      refreshMenu();
-      toast('Sessão encerrada. Entre com outra conta ou jogue como Convidado.');
-    }
-
-    document.getElementById('btn-auth-submit').addEventListener('click', handleAuthSubmit);
-    document.getElementById('btn-auth-guest').addEventListener('click', () => {
-      hideAuthFeedback();
-      currentAccountKey = null;
-      localStorage.removeItem(SESSION_KEY);
-      saveData = createFreshProfile('Convidado');
-      refreshMenu();
-      toast('Jogando como Convidado (entre com Nome e Senha para salvar sua conta).');
-    });
-    document.getElementById('btn-auth-logout').addEventListener('click', handleLogoutAccount);
-    document.getElementById('input-player-pass').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        handleAuthSubmit();
-      }
-    });
-
-    // =======================================================================
-    // 7. FLUXO DE PARTIDA, CRONÔMETRO CONGELADO & RECORDES NO TOP GLOBAL
+    // 6. FLUXO DE PARTIDA, CRONÔMETRO CONGELADO & RECORDES NO TOP GLOBAL
     // =======================================================================
     function toast(text) {
       const box = document.getElementById('toast-box');
@@ -1789,10 +1770,11 @@
 
       for (const k of Object.keys(powerTimers)) powerTimers[k] = 0;
 
-      buildRealisticCharacter(saveData.selectedChar);
+      buildCharacter(saveData.selectedChar);
       initWorld();
 
-      document.getElementById('hud-quick-restart').textContent = kind === 'training' ? 'TREINO' : 'REINICIAR';
+      document.getElementById('hud-player-tag').textContent = currentAccountKey ? saveData.displayName : 'Convidado';
+      document.getElementById('hud-quick-restart').textContent = kind === 'training' ? 'TREINO' : 'JOGAR';
       setOverlay('hud');
       updateHud();
       playTone(540, 0.12, 'triangle', 0.06);
@@ -1841,21 +1823,24 @@
         saveData.missions.coins += finalCoins;
         saveData.missions.meters += finalMeters;
 
+        recordScoreInGlobalTop(finalTimer, finalMeters, finalCoins);
         evaluateAchievements();
         writeSave();
-        recordScoreInGlobalTop(finalTimer, finalMeters, finalCoins);
       }
 
+      const activeName = currentAccountKey ? saveData.displayName : 'Convidado';
       document.getElementById('go-timer').textContent = `${finalTimer.toFixed(1)}s`;
       document.getElementById('go-best').textContent = `${saveData.bestTimerSec.toFixed(1)}s`;
       document.getElementById('go-extra').textContent = `${finalMeters}m • ${finalCoins}`;
       document.getElementById('go-info').textContent = runKind === 'training'
-        ? 'Treino encerrado (sem alterar recordes ou moedas).'
-        : `Recorde de ${saveData.displayName} (${finalTimer.toFixed(1)}s) salvo no Top Global!`;
+        ? 'Treino encerrado (sem alterar recordes).'
+        : currentAccountKey
+          ? `Recorde de ${activeName} salvo e exibido no Top Global Público.`
+          : 'Dica: coloque seu Nome e Senha no menu para salvar seu recorde com seu nome!';
 
       refreshMenu();
       setOverlay('gameover');
-      playTone(150, 0.25, 'sawtooth', 0.07);
+      playTone(160, 0.25, 'sawtooth', 0.07);
     }
 
     function applyPowerup(id) {
@@ -1875,22 +1860,21 @@
         saveData.missions.powerups += 1;
         writeSave();
       }
-      playTone(700, 0.11, 'triangle', 0.06);
-      toast(`${def.name} ativo!`);
+      playTone(680, 0.11, 'triangle', 0.06);
+      toast(`${def.name} ativo`);
     }
 
     // =======================================================================
-    // 8. SIMULAÇÃO CONTÍNUA, BIOMAS DINÂMICOS & ANIMAÇÃO ARTICULADA
+    // 7. SIMULAÇÃO, ACELERAÇÃO APÓS 01:00 & CÂMERA AFASTADA
     // =======================================================================
     function stepSimulation(dt) {
       runState.elapsedTime += dt;
 
-      // Aceleração forte e progressiva a partir de 01:00 (60 segundos)
       const overOneMinuteSec = Math.max(0, runState.elapsedTime - 60);
       if (overOneMinuteSec > 0 && !notifiedOneMinuteRush) {
         notifiedOneMinuteRush = true;
         toast('01:00 alcançado! Velocidade acelerando!');
-        playTone(780, 0.14, 'triangle', 0.065);
+        playTone(760, 0.14, 'triangle', 0.065);
       }
 
       const afterMinuteRush = overOneMinuteSec > 0
@@ -1905,13 +1889,6 @@
 
       const stepZ = runState.speed * dt;
       runState.meters += stepZ * 0.45;
-
-      // Transição dinâmica dos 6 biomas conforme a distância percorrida
-      const biomeCycleIdx = Math.floor(runState.meters / 220) % BIOMES.length;
-      const targetBiomeId = BIOMES[biomeCycleIdx].id;
-      if (targetBiomeId !== currentBiome) {
-        applyBiome(targetBiomeId);
-      }
 
       if (!runState.coinTimerFrozen) {
         runState.coinTimer += dt;
@@ -1934,8 +1911,7 @@
       }
 
       const targetX = LANE_XS[player.lane];
-      const lateralDelta = targetX - player.x;
-      player.x += lateralDelta * Math.min(1, dt * 16);
+      player.x += (targetX - player.x) * Math.min(1, dt * 16);
 
       if (powerTimers.jetpack > 0) {
         player.y += (4.2 - player.y) * Math.min(1, dt * 7);
@@ -1958,36 +1934,22 @@
         }
       }
 
-      // Animação fluida e realista de corrida, inclinação lateral, salto e deslize
-      player.phase += dt * (runState.speed * 0.78);
+      player.phase += dt * (runState.speed * 0.75);
       if (charGroup && charRig.pivot) {
         charGroup.position.set(player.x, player.y, 0);
-        const swing = player.jumping ? 0.45 : Math.sin(player.phase) * 0.85;
-        const bounce = player.jumping ? 0 : Math.abs(Math.cos(player.phase)) * 0.08;
-
-        if (charRig.armLPivot) {
-          charRig.armLPivot.rotation.x = swing;
-          charRig.armLPivot.rotation.z = -0.12;
-        }
-        if (charRig.armRPivot) {
-          charRig.armRPivot.rotation.x = -swing;
-          charRig.armRPivot.rotation.z = 0.12;
-        }
+        const swing = Math.sin(player.phase) * 0.8;
+        if (charRig.armLPivot) charRig.armLPivot.rotation.x = swing;
+        if (charRig.armRPivot) charRig.armRPivot.rotation.x = -swing;
         if (charRig.legLPivot) charRig.legLPivot.rotation.x = -swing;
         if (charRig.legRPivot) charRig.legRPivot.rotation.x = swing;
-        if (charRig.headGroup) {
-          charRig.headGroup.rotation.y = Math.sin(player.phase * 0.5) * 0.06;
-        }
-
-        charRig.pivot.rotation.z = -lateralDelta * 0.14;
-        charRig.pivot.rotation.x = player.sliding ? 0.35 : -0.08;
+        if (charRig.headGroup) charRig.headGroup.rotation.y = Math.sin(player.phase * 0.5) * 0.08;
 
         if (player.sliding) {
-          charRig.pivot.scale.set(1.06, 0.52, 1.12);
-          charRig.pivot.position.y = -0.32;
+          charRig.pivot.scale.set(1.06, 0.52, 1.15);
+          charRig.pivot.position.y = -0.35;
         } else {
           charRig.pivot.scale.set(1, 1, 1);
-          charRig.pivot.position.y = bounce;
+          charRig.pivot.position.y = 0;
         }
       }
 
@@ -2029,7 +1991,7 @@
           }
         }
         c.mesh.position.set(c.x, c.y, c.z);
-        c.mesh.rotation.y += dt * 3.8;
+        c.mesh.rotation.y += dt * 3.5;
 
         const hitCoin = Math.abs(c.x - player.x) < 1.15 && Math.abs(c.z) < 1.15 && c.y >= bodyBot - 0.3 && c.y <= bodyTop + 0.6;
         if (hitCoin) {
@@ -2095,8 +2057,8 @@
             player.invuln = 1.4;
             scene.remove(o.group);
             obstacles.splice(i, 1);
-            toast('Escudo bloqueou a colisão!');
-            playTone(250, 0.15, 'triangle', 0.06);
+            toast('Escudo bloqueou a colisão');
+            playTone(240, 0.15, 'square', 0.06);
             continue;
           } else if (runKind === 'training') {
             player.invuln = 1.1;
@@ -2119,8 +2081,8 @@
 
       if (camera) {
         const camX = player.x * 0.32;
-        const camY = 7.4 + player.y * 0.2;
-        const camZ = 12.2;
+        const camY = 7.8 + player.y * 0.2;
+        const camZ = 12.8;
         camera.position.x += (camX - camera.position.x) * Math.min(1, dt * 5.2);
         camera.position.y += (camY - camera.position.y) * Math.min(1, dt * 4.8);
         camera.position.z += (camZ - camera.position.z) * Math.min(1, dt * 4.8);
@@ -2132,11 +2094,9 @@
 
     function stepMenuShowcase(dt) {
       if (charGroup && charRig.pivot) {
-        player.phase += dt * 3.8;
-        charGroup.position.set(-1.35, 0, 3.2);
-        charRig.pivot.rotation.y = Math.sin(player.phase * 0.32) * 0.35 + 0.35;
-        charRig.pivot.rotation.z = 0;
-        charRig.pivot.rotation.x = 0;
+        player.phase += dt * 4.2;
+        charGroup.position.set(-1.2, 0, 2.5);
+        charRig.pivot.rotation.y = Math.sin(player.phase * 0.35) * 0.35 + 0.35;
         const sw = Math.sin(player.phase) * 0.55;
         if (charRig.armLPivot) charRig.armLPivot.rotation.x = sw;
         if (charRig.armRPivot) charRig.armRPivot.rotation.x = -sw;
@@ -2163,8 +2123,8 @@
       }
 
       if (camera) {
-        camera.position.set(1.8, 4.8, 9.6);
-        camera.lookAt(-0.4, 1.4, -7);
+        camera.position.set(2.2, 5.2, 10.2);
+        camera.lookAt(0, 1.5, -9);
       }
     }
 
@@ -2187,20 +2147,20 @@
       const stateTag = document.getElementById('coin-timer-state');
 
       if (runState.coinTimerFrozen) {
-        box.className = 'timer-frozen px-4 py-1.5 flex items-center gap-2.5';
-        bar.className = 'w-1.5 h-6 rounded-full bg-sky-400';
+        box.className = 'timer-pill-frozen px-4 py-1.5 flex items-center gap-3';
+        bar.className = 'w-1.5 h-7 rounded-full bg-sky-400';
         stateTag.textContent = 'CONGELADO';
         stateTag.className = 'text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-sky-400 text-slate-950';
       } else {
-        box.className = 'timer-running px-4 py-1.5 flex items-center gap-2.5';
-        bar.className = 'w-1.5 h-6 rounded-full bg-amber-400';
+        box.className = 'timer-pill-running px-4 py-1.5 flex items-center gap-3';
+        bar.className = 'w-1.5 h-7 rounded-full bg-amber-400';
         stateTag.textContent = 'CONTANDO';
         stateTag.className = 'text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-400 text-slate-950';
       }
     }
 
     // =======================================================================
-    // 9. MODAIS (PERSONAGENS, LOJA, TOP GLOBAL, CONQUISTAS, MISSÕES, CONFIG)
+    // 8. MODAIS (PERSONAGENS, LOJA, TOP GLOBAL PÚBLICO, CONQUISTAS, ETC.)
     // =======================================================================
     function evaluateAchievements() {
       let changed = false;
@@ -2237,16 +2197,12 @@
         for (const ch of CHARACTERS) {
           const unlocked = saveData.unlockedChars.includes(ch.id);
           const selected = saveData.selectedChar === ch.id;
-          const swatchHex = `#${ch.jacket.toString(16).padStart(6, '0')}`;
           const card = document.createElement('div');
-          card.className = `glass-panel p-4 flex flex-col justify-between gap-3 ${selected ? 'border-emerald-400/70' : ''}`;
+          card.className = `glass-panel p-4 flex flex-col justify-between gap-3 ${selected ? 'border-emerald-400' : ''}`;
           card.innerHTML = `
             <div>
               <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-4 h-4 rounded-full border border-white/40 inline-block" style="background:${swatchHex}"></span>
-                  <span class="font-display text-base font-extrabold text-white">${ch.name}</span>
-                </div>
+                <span class="font-display text-base font-extrabold text-white">${ch.name}</span>
                 <span class="text-xs font-black px-2.5 py-0.5 rounded-full ${selected ? 'bg-emerald-500 text-slate-950' : unlocked ? 'bg-slate-800 text-cyan-300' : 'bg-amber-500/20 text-amber-300'}">
                   ${selected ? 'SELECIONADO' : unlocked ? 'DESBLOQUEADO' : `${ch.price} 🪙`}
                 </span>
@@ -2261,7 +2217,7 @@
           card.querySelector('button').addEventListener('click', () => {
             if (unlocked) {
               saveData.selectedChar = ch.id;
-              buildRealisticCharacter(ch.id);
+              buildCharacter(ch.id);
               writeSave();
               refreshMenu();
               openCharactersModal();
@@ -2269,12 +2225,12 @@
               saveData.coins -= ch.price;
               saveData.unlockedChars.push(ch.id);
               saveData.selectedChar = ch.id;
-              buildRealisticCharacter(ch.id);
+              buildCharacter(ch.id);
               evaluateAchievements();
               writeSave();
               refreshMenu();
               openCharactersModal();
-              toast(`${ch.name} desbloqueado!`);
+              toast(`${ch.name} desbloqueado`);
             } else {
               toast('Moedas insuficientes');
             }
@@ -2340,7 +2296,7 @@
           const unlocked = saveData.unlockedBiomes.includes(b.id);
           const selected = saveData.selectedBiome === b.id;
           const card = document.createElement('div');
-          card.className = `glass-panel p-3.5 flex flex-col justify-between gap-2.5 ${selected ? 'border-emerald-400/70' : ''}`;
+          card.className = `glass-panel p-3.5 flex flex-col justify-between gap-2.5 ${selected ? 'border-emerald-400' : ''}`;
           card.innerHTML = `
             <div>
               <div class="flex items-center justify-between">
@@ -2382,13 +2338,16 @@
     }
 
     function openTopModal() {
-      globalTopList = readGlobalTop();
-      openModal('TOP GLOBAL — RANKING POR TEMPORIZADOR', (body) => {
+      const localLatest = readGlobalTop();
+      if (localLatest.length > globalTopList.length) {
+        globalTopList = localLatest;
+      }
+      openModal('TOP GLOBAL PÚBLICO — VISÍVEL PARA TODOS', (body) => {
         if (globalTopList.length === 0) {
           body.innerHTML = `
             <div class="glass-panel p-6 text-center space-y-3 border-cyan-400/30">
               <div class="font-display text-xl font-black text-cyan-300">TOP GLOBAL VAZIO</div>
-              <p class="text-sm text-slate-300">Nenhum recorde registrado ainda. Entre com seu Nome e Senha no menu e conclua uma corrida para aparecer aqui!</p>
+              <p class="text-sm text-slate-300">Nenhum recorde registrado ainda. Coloque seu Nome e Senha no menu e conclua uma corrida para exibir seu nome aqui para todos os visitantes!</p>
               <div class="grid grid-cols-3 gap-2.5 max-w-sm mx-auto pt-1">
                 <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
                   <div class="text-[10px] uppercase text-slate-400 font-bold">Recorde</div>
@@ -2415,16 +2374,17 @@
           <div class="space-y-2.5">
             ${sorted.map((entry, idx) => {
               const isMe = entry.accountId === activeId;
+              const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}`;
               return `
                 <div class="glass-panel p-3.5 flex items-center justify-between gap-3 ${idx === 0 ? 'border-amber-400/70' : isMe ? 'border-cyan-400/60' : ''}">
                   <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-xl flex items-center justify-center font-display text-base font-black ${idx === 0 ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-cyan-300'}">${idx + 1}</div>
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center font-display text-base font-black ${idx === 0 ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-cyan-300'}">${medal}</div>
                     <div class="min-w-0">
                       <div class="font-bold text-white truncate flex items-center gap-2">
-                        <span>${entry.name || 'Jogador'}</span>
+                        <span>${escapeHtml(entry.name || 'Jogador')}</span>
                         ${isMe ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-300 font-black">VOCÊ</span>' : ''}
                       </div>
-                      <div class="text-xs text-slate-400">${entry.rank || 'Corredor Iniciante'}</div>
+                      <div class="text-xs text-slate-400">${escapeHtml(entry.rank || 'Corredor Iniciante')} • ${escapeHtml(entry.characterName || 'Lucas')}</div>
                     </div>
                   </div>
                   <div class="text-right shrink-0">
@@ -2449,7 +2409,7 @@
                 <div class="font-bold text-white">${a.name}</div>
                 <div class="text-xs text-slate-300">${a.desc}</div>
               </div>
-              <span class="text-xs font-black px-3 py-1 rounded-full ${done ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-amber-300'}">
+              <span class="text-xs font-black px-2.5 py-1 rounded-full ${done ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-amber-300'}">
                 ${done ? 'CONCLUÍDA' : `+${a.reward} 🪙`}
               </span>
             </div>
@@ -2459,7 +2419,7 @@
     }
 
     function openEventsModal() {
-      openModal('MISSÕES DIÁRIAS', (body) => {
+      openModal('EVENTOS & MISSÕES DIÁRIAS', (body) => {
         const m = saveData.missions;
         const items = [
           { label: 'Coletar 60 moedas hoje', cur: m.coins, goal: 60, reward: 120 },
@@ -2476,7 +2436,7 @@
               <div class="font-bold text-white">${it.label}</div>
               <div class="text-xs text-slate-300">Progresso: ${Math.min(it.goal, Math.floor(it.cur))} / ${it.goal}</div>
             </div>
-            <button type="button" class="action-btn ${done ? 'bg-slate-700 text-slate-300' : ready ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-amber-300'} font-black text-xs px-3 py-2" ${done || !ready ? 'disabled' : ''}>
+            <button type="button" class="action-btn ${done ? 'bg-slate-800 text-slate-400' : ready ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-amber-300'} font-black text-xs px-3 py-2" ${done || !ready ? 'disabled' : ''}>
               ${done ? 'RESGATADO' : `RESGATAR (+${it.reward} 🪙)`}
             </button>
           `;
@@ -2487,7 +2447,7 @@
             writeSave();
             refreshMenu();
             openEventsModal();
-            toast(`+${it.reward} moedas resgatadas!`);
+            toast(`+${it.reward} moedas resgatadas`);
           });
           body.appendChild(card);
         });
@@ -2503,7 +2463,7 @@
                 <div class="font-bold text-white">Botões Virtuais na Tela</div>
                 <div class="text-xs text-slate-300">Exibe botões na tela para controles por toque.</div>
               </div>
-              <button id="opt-pad" type="button" class="action-btn ${saveData.settings.virtualPad ? 'bg-emerald-500 text-slate-950' : 'bg-slate-700 text-white'} font-black text-xs px-4 py-2">
+              <button id="opt-pad" type="button" class="action-btn ${saveData.settings.virtualPad ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-white'} font-black text-xs px-4 py-2">
                 ${saveData.settings.virtualPad ? 'ATIVADO' : 'DESATIVADO'}
               </button>
             </div>
@@ -2511,7 +2471,7 @@
             <div class="glass-panel p-4 flex items-center justify-between gap-3">
               <div>
                 <div class="font-bold text-white">Qualidade Gráfica</div>
-                <div class="text-xs text-slate-300">Ajusta sombras e resolução para melhor desempenho.</div>
+                <div class="text-xs text-slate-300">Ajusta resolução e sombras para melhor desempenho.</div>
               </div>
               <button id="opt-qual" type="button" class="action-btn bg-amber-400 text-slate-950 font-black text-xs px-4 py-2 uppercase">
                 ${saveData.settings.quality}
@@ -2558,31 +2518,41 @@
       document.getElementById('menu-biome').textContent = bm.name;
       document.getElementById('btn-sound').textContent = saveData.settings.sound ? '🔊 SOM: LIGADO' : '🔇 SOM: DESLIGADO';
 
-      // Atualiza cartão de conta logada / formulário
       const formCard = document.getElementById('auth-form-card');
       const loggedCard = document.getElementById('auth-logged-card');
+
       if (currentAccountKey) {
         formCard.classList.add('hidden');
         loggedCard.classList.remove('hidden');
+        document.getElementById('logged-avatar').textContent = (saveData.displayName || 'J').charAt(0).toUpperCase();
         document.getElementById('logged-player-name').textContent = saveData.displayName;
-        document.getElementById('logged-avatar-letter').textContent = (saveData.displayName || 'J').charAt(0).toUpperCase();
         document.getElementById('logged-best-timer').textContent = `${saveData.bestTimerSec.toFixed(1)}s`;
-        document.getElementById('logged-best-meters').textContent = `${saveData.bestMeters}m`;
+        document.getElementById('logged-runs').textContent = `${saveData.stats.runs}`;
 
-        const sorted = [...readGlobalTop()].sort((a, b) => Number(b.timerSec || 0) - Number(a.timerSec || 0));
+        const sorted = [...globalTopList].sort((a, b) => Number(b.timerSec || 0) - Number(a.timerSec || 0));
         const pos = sorted.findIndex(e => e.accountId === currentAccountKey);
         document.getElementById('logged-top-pos').textContent = pos >= 0 ? `#${pos + 1}` : '—';
       } else {
         formCard.classList.remove('hidden');
         loggedCard.classList.add('hidden');
       }
+
+      renderMenuTopPreview();
     }
+
+    document.getElementById('btn-auth-submit').addEventListener('click', handleAccountLogin);
+    document.getElementById('btn-auth-guest').addEventListener('click', handleGuestMode);
+    document.getElementById('btn-auth-logout').addEventListener('click', handleLogout);
+    document.getElementById('input-player-pass').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleAccountLogin();
+    });
 
     document.getElementById('btn-play').addEventListener('click', () => startRun('normal'));
     document.getElementById('btn-training').addEventListener('click', () => startRun('training'));
     document.getElementById('btn-characters').addEventListener('click', openCharactersModal);
     document.getElementById('btn-shop').addEventListener('click', openShopModal);
     document.getElementById('btn-top').addEventListener('click', openTopModal);
+    document.getElementById('btn-menu-top-preview').addEventListener('click', openTopModal);
     document.getElementById('btn-achievements').addEventListener('click', openAchievementsModal);
     document.getElementById('btn-events').addEventListener('click', openEventsModal);
     document.getElementById('btn-settings').addEventListener('click', openSettingsModal);
@@ -2599,7 +2569,6 @@
     document.getElementById('btn-menu-pause').addEventListener('click', () => {
       modeView = 'menu';
       initWorld();
-      refreshMenu();
       setOverlay('menu');
     });
 
@@ -2607,18 +2576,17 @@
     document.getElementById('btn-go-menu').addEventListener('click', () => {
       modeView = 'menu';
       initWorld();
-      refreshMenu();
       setOverlay('menu');
     });
 
     // =======================================================================
-    // 10. INICIALIZAÇÃO IMEDIATA COM FALLBACK 2D ESTILIZADO
+    // 9. INICIALIZAÇÃO IMEDIATA COM FALLBACK 2D AUTOMÁTICO
     // =======================================================================
     let lastStamp = performance.now();
     let initialized = false;
 
     function fitRenderer() {
-      const host = document.getElementById('canvas-container');
+      const host = document.getElementById('canvas-host');
       if (!host || !renderer) return;
       const w = Math.max(1, host.clientWidth || window.innerWidth);
       const h = Math.max(1, host.clientHeight || window.innerHeight);
@@ -2653,58 +2621,32 @@
           if (!ctx) return;
           const w = canvas.width;
           const h = canvas.height;
-
-          const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.5);
-          skyGrad.addColorStop(0, '#0f172a');
-          skyGrad.addColorStop(1, '#1e3a8a');
-          ctx.fillStyle = skyGrad;
+          ctx.fillStyle = '#0b132b';
           ctx.fillRect(0, 0, w, h);
 
-          const roadW = Math.min(w * 0.48, 380);
+          const roadW = Math.min(w * 0.46, 360);
           const cx = w / 2;
-          ctx.fillStyle = '#334155';
+          ctx.fillStyle = '#1e293b';
           ctx.fillRect(cx - roadW / 2, h * 0.42, roadW, h * 0.58);
 
-          // Trilhos
-          ctx.strokeStyle = '#cbd5e1';
-          ctx.lineWidth = 2;
-          for (let l = -1; l <= 1; l++) {
-            const lx = cx + l * (roadW / 3);
-            ctx.beginPath();
-            ctx.moveTo(lx - 12, h * 0.42);
-            ctx.lineTo(lx - 18, h);
-            ctx.moveTo(lx + 12, h * 0.42);
-            ctx.lineTo(lx + 18, h);
-            ctx.stroke();
-          }
-
           const ch = CHARACTERS.find(c => c.id === saveData.selectedChar) || CHARACTERS[0];
-          const px = cx + (player.lane - 1) * (roadW / 3);
-          const bodyH = player.sliding ? 24 : 44;
+          const px = cx + (player.lane - 1) * (roadW / 3) - 16;
+          const bodyH = player.sliding ? 20 : 38;
           const py = h * 0.78 - Math.max(0, player.y) * 24 - bodyH;
+          const headSize = 14;
+          const headY = py - headSize - 2;
 
-          // Sombra no chão
-          ctx.fillStyle = 'rgba(2, 6, 23, 0.45)';
-          ctx.beginPath();
-          ctx.ellipse(px, h * 0.79, 18, 6, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Cabeça arredondada
           ctx.fillStyle = `#${ch.skin.toString(16).padStart(6, '0')}`;
           ctx.beginPath();
-          ctx.arc(px, py - 10, 9, 0, Math.PI * 2);
+          ctx.arc(px + 16, headY + headSize / 2, headSize / 2, 0, Math.PI * 2);
           ctx.fill();
 
-          // Jaqueta
           ctx.fillStyle = `#${ch.jacket.toString(16).padStart(6, '0')}`;
-          ctx.beginPath();
-          ctx.roundRect(px - 10, py, 20, bodyH * 0.55, 6);
-          ctx.fill();
+          ctx.fillRect(px + 8, py, 16, bodyH * 0.55);
 
-          // Pernas
           ctx.fillStyle = `#${ch.pants.toString(16).padStart(6, '0')}`;
-          ctx.fillRect(px - 8, py + bodyH * 0.55, 6, bodyH * 0.45);
-          ctx.fillRect(px + 2, py + bodyH * 0.55, 6, bodyH * 0.45);
+          ctx.fillRect(px + 9, py + bodyH * 0.55, 6, bodyH * 0.45);
+          ctx.fillRect(px + 17, py + bodyH * 0.55, 6, bodyH * 0.45);
         }
       };
     }
@@ -2733,26 +2675,26 @@
 
     function bootApp() {
       if (initialized) return;
-      const host = document.getElementById('canvas-container');
+      const host = document.getElementById('canvas-host');
       if (!host) return;
 
       initialized = true;
+      restoreSession();
       refreshMenu();
       setOverlay('menu');
+      initPublicLeaderboardCloud();
 
       try {
         if (typeof THREE !== 'undefined') {
           scene = new THREE.Scene();
           const w = Math.max(1, host.clientWidth || window.innerWidth);
           const h = Math.max(1, host.clientHeight || window.innerHeight);
-          camera = new THREE.PerspectiveCamera(60, w / h, 0.2, 260);
-          camera.position.set(0, 7.4, 12.2);
+          camera = new THREE.PerspectiveCamera(62, w / h, 0.2, 260);
+          camera.position.set(0, 7.8, 12.8);
           camera.lookAt(0, 1.5, -16);
 
           try {
             renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'default' });
-            renderer.shadowMap.enabled = true;
-            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             host.innerHTML = '';
             host.appendChild(renderer.domElement);
           } catch (e) {
@@ -2761,7 +2703,7 @@
 
           applyQuality();
           fitRenderer();
-          buildRealisticCharacter(saveData.selectedChar);
+          buildCharacter(saveData.selectedChar);
           initWorld();
         } else {
           renderer = create2DFallbackRenderer(host);
