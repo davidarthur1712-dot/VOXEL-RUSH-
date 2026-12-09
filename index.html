@@ -239,7 +239,7 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- MENU DE ENTRADA COM TOP GLOBAL PÚBLICO & CONTA (NOME + SENHA)        -->
+    <!-- MENU DE ENTRADA COM RANKING MUNDIAL PÚBLICO & CONTA (NOME + SENHA)  -->
     <!-- =================================================================== -->
     <div id="menu-layer" class="absolute inset-0 z-10 flex flex-col justify-between p-4 sm:p-6 bg-gradient-to-t from-slate-950/92 via-slate-950/32 to-slate-950/72 overflow-y-auto scroll-thin">
       <div class="flex flex-wrap items-center justify-between gap-2.5">
@@ -261,7 +261,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <div id="sync-status-chip" class="glass-chip px-3 py-1.5 text-xs font-bold text-cyan-300 flex items-center gap-1.5">
             <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="sync-status-text">Top Global Compartilhado</span>
+            <span id="sync-status-text">Atualização Automática • Ranking Mundial</span>
           </div>
           <div class="glass-chip px-3 py-1.5 text-xs font-semibold text-slate-200">
             Bioma: <span id="menu-biome" class="text-amber-300 font-bold">Cidade Neon</span>
@@ -284,34 +284,52 @@
             Seu cronômetro <strong class="text-amber-300">SEM MOEDA</strong> define o recorde e congela ao tocar em moeda. Após <strong class="text-rose-300">01:00</strong>, a velocidade acelera forte.
           </p>
 
-          <!-- Top Global Público visível para todos os visitantes antes do login -->
+          <!-- Ranking Mundial Público visível para todos os visitantes + Meu Ranking -->
           <div class="glass-panel p-3.5 max-w-md border-amber-400/30 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="text-sm">🏆</span>
-                <span class="font-display text-xs sm:text-sm font-extrabold text-amber-300 uppercase">Top Global Público</span>
+                <span class="font-display text-xs sm:text-sm font-extrabold text-amber-300 uppercase">Ranking Mundial Público</span>
               </div>
               <button id="btn-menu-top-preview" type="button" class="text-[11px] font-bold text-cyan-300 hover:underline cursor-pointer">
-                Ver ranking completo →
+                Ver Top 100 →
               </button>
             </div>
+
+            <div id="menu-personal-rank-banner" class="hidden rounded-lg px-2.5 py-2 bg-cyan-500/15 border border-cyan-400/35 space-y-1 text-[11px]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-cyan-200">Meu Ranking: <strong id="menu-personal-pos" class="font-display text-white">#—</strong></span>
+                <span id="menu-personal-metrics" class="font-semibold text-amber-300 tabular-nums">0 pts • 0.0s</span>
+              </div>
+              <div id="menu-personal-gap" class="text-[10px] text-slate-300"></div>
+            </div>
+
             <div id="menu-top-preview-list" class="space-y-1.5 text-xs">
               <div class="text-slate-400 py-1">Nenhum recorde publicado ainda</div>
             </div>
           </div>
         </div>
 
-        <!-- Cartão de Conta (Nome + Senha) / Jogador Conectado -->
+        <!-- Cartão de Cadastro e Login (Nome + Senha) / Jogador Conectado -->
         <div class="lg:col-span-6">
           <div id="auth-form-card" class="glass-panel p-4 sm:p-5 max-w-md ml-auto space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h2 class="font-display text-base sm:text-lg font-extrabold text-white">ENTRAR OU CADASTRAR</h2>
-                <p class="text-[11px] text-slate-300">Use seu Nome e Senha para salvar e publicar seus recordes no Top Global.</p>
+                <h2 id="auth-card-title" class="font-display text-base sm:text-lg font-extrabold text-white">CADASTRO E LOGIN</h2>
+                <p id="auth-card-subtitle" class="text-[11px] text-slate-300">Use Nome e Senha para cadastrar ou entrar e salvar no Top 100 Mundial.</p>
               </div>
               <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0">
-                Top Global
+                Top 100
               </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/85 border border-slate-800">
+              <button id="tab-auth-login" type="button" class="py-1.5 rounded-lg text-xs font-black bg-cyan-400 text-slate-950 transition cursor-pointer">
+                LOGIN
+              </button>
+              <button id="tab-auth-register" type="button" class="py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                CADASTRO
+              </button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -331,7 +349,7 @@
 
             <div class="flex items-center gap-2 pt-0.5">
               <button id="btn-auth-submit" type="button" class="action-btn bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-xs sm:text-sm py-2.5 px-4 flex-1">
-                ENTRAR / CRIAR CONTA
+                ENTRAR
               </button>
               <button id="btn-auth-guest" type="button" class="action-btn bg-slate-800 text-slate-200 font-bold text-xs py-2.5 px-3">
                 CONVIDADO
@@ -346,7 +364,7 @@
                   R
                 </div>
                 <div class="min-w-0">
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Conta Ativa no Top Global</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Jogador Conectado • Meu Ranking</div>
                   <div id="logged-player-name" class="font-display text-lg font-extrabold text-white truncate">Jogador</div>
                 </div>
               </div>
@@ -354,19 +372,27 @@
                 TROCAR CONTA
               </button>
             </div>
-            <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
+                <div class="text-[10px] uppercase text-slate-400 font-bold">Posição</div>
+                <div id="logged-top-pos" class="font-display text-sm font-extrabold text-cyan-300">#—</div>
+              </div>
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
+                <div class="text-[10px] uppercase text-slate-400 font-bold">Pontuação</div>
+                <div id="logged-best-score" class="font-display text-sm font-extrabold text-emerald-300 tabular-nums">0</div>
+              </div>
               <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
                 <div class="text-[10px] uppercase text-slate-400 font-bold">Recorde</div>
                 <div id="logged-best-timer" class="font-display text-sm font-extrabold text-amber-300 tabular-nums">0.0s</div>
               </div>
               <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
-                <div class="text-[10px] uppercase text-slate-400 font-bold">Posição</div>
-                <div id="logged-top-pos" class="font-display text-sm font-extrabold text-cyan-300">#1</div>
-              </div>
-              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
                 <div class="text-[10px] uppercase text-slate-400 font-bold">Partidas</div>
-                <div id="logged-runs" class="font-display text-sm font-extrabold text-emerald-300 tabular-nums">0</div>
+                <div id="logged-runs" class="font-display text-sm font-extrabold text-purple-300 tabular-nums">0</div>
               </div>
+            </div>
+            <div id="logged-rank-hint" class="rounded-xl bg-slate-950/60 border border-slate-800/90 px-3 py-1.5 text-[11px] text-slate-300 flex items-center justify-between gap-2">
+              <span>Recordes salvos no banco online e sincronizados automaticamente.</span>
+              <span id="logged-gap-badge" class="font-bold text-cyan-300 shrink-0"></span>
             </div>
           </div>
         </div>
@@ -387,7 +413,7 @@
           🛒 LOJA
         </button>
         <button id="btn-top" type="button" class="action-btn bg-purple-500 text-white font-bold py-3 px-3 text-sm">
-          🏆 TOP GLOBAL
+          🏆 RANKING MUNDIAL
         </button>
         <button id="btn-achievements" type="button" class="action-btn bg-rose-500 text-white font-bold py-3 px-3 text-sm">
           🏅 CONQUISTAS
@@ -438,11 +464,11 @@
             <div id="go-best" class="font-display text-lg font-black text-cyan-300 tabular-nums">0.0s</div>
           </div>
           <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3">
-            <div class="text-[10px] uppercase text-slate-400 font-bold">Dist / 🪙</div>
-            <div id="go-extra" class="font-display text-sm font-black text-emerald-300 tabular-nums mt-1">0m • 0</div>
+            <div class="text-[10px] uppercase text-slate-400 font-bold">Pontuação</div>
+            <div id="go-extra" class="font-display text-sm font-black text-emerald-300 tabular-nums mt-1">0 pts</div>
           </div>
         </div>
-        <p id="go-info" class="text-xs text-slate-300">Seu recorde pelo cronômetro SEM MOEDA foi enviado ao Top Global.</p>
+        <p id="go-info" class="text-xs text-slate-300">Seu recorde pelo cronômetro SEM MOEDA foi enviado ao Ranking Mundial.</p>
         <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
           <button id="btn-retry" type="button" class="action-btn bg-emerald-400 text-slate-950 font-black py-3 flex-1">JOGAR NOVAMENTE</button>
           <button id="btn-go-menu" type="button" class="action-btn bg-slate-800 text-white font-bold py-3 flex-1">MENU</button>
@@ -473,7 +499,7 @@
     import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =======================================================================
-    // CONFIGURAÇÃO DO TOP GLOBAL COMPARTILHADO ENTRE SITES E APARELHOS
+    // CONFIGURAÇÃO DO BANCO ONLINE COMPARTILHADO ENTRE TODOS OS SITES/APARELHOS
     // =======================================================================
     const CUSTOM_FIREBASE_CONFIG = null;
     const CUSTOM_PUBLIC_LEADERBOARD_ENDPOINT = null;
@@ -628,7 +654,7 @@
     ];
 
     // =======================================================================
-    // 2. CONTAS (NOME + SENHA) & TOP GLOBAL COMPARTILHADO ENTRE SITES/APARELHOS
+    // 2. CONTAS (NOME + SENHA) & BANCO ONLINE COMPARTILHADO (TOP 100)
     // =======================================================================
     function createFreshProfile(displayName) {
       return {
@@ -636,6 +662,7 @@
         coins: 0,
         bestTimerSec: 0,
         bestMeters: 0,
+        bestScore: 0,
         xp: 0,
         selectedChar: 'lucas',
         unlockedChars: ['lucas'],
@@ -703,6 +730,7 @@
     }
 
     let currentAccountKey = null;
+    let authMode = 'login'; // 'login' | 'register'
     let saveData = createFreshProfile('Convidado');
     let globalTopList = readGlobalTop();
 
@@ -710,6 +738,39 @@
     let cloudAuth = null;
     let cloudReady = false;
     let cloudAppId = 'rush-3d-app';
+
+    function computeRunScore(timerSec, meters, coins) {
+      const t = Math.max(0, Number(timerSec || 0));
+      const m = Math.max(0, Number(meters || 0));
+      const c = Math.max(0, Number(coins || 0));
+      return Math.round(t * 100 + m * 2 + c * 15);
+    }
+
+    function getRankedWorldList() {
+      return [...globalTopList]
+        .sort(
+          (a, b) =>
+            (Number(b.score || 0) - Number(a.score || 0)) ||
+            (Number(b.timerSec || 0) - Number(a.timerSec || 0)) ||
+            (Number(b.meters || 0) - Number(a.meters || 0))
+        )
+        .slice(0, 100);
+    }
+
+    function getPersonalRankInfo(accountKey) {
+      const sorted = getRankedWorldList();
+      if (!accountKey) {
+        return { position: null, total: sorted.length, entry: null, nextAbove: null, pointsToNext: 0 };
+      }
+      const idx = sorted.findIndex(item => item && item.accountId === accountKey);
+      const position = idx >= 0 ? idx + 1 : null;
+      const entry = idx >= 0 ? sorted[idx] : null;
+      const nextAbove = idx > 0 ? sorted[idx - 1] : null;
+      const pointsToNext = nextAbove && entry
+        ? Math.max(1, Math.floor(Number(nextAbove.score || 0)) - Math.floor(Number(entry.score || 0)) + 1)
+        : 0;
+      return { position, total: sorted.length, entry, nextAbove, pointsToNext };
+    }
 
     function escapeHtml(str) {
       return String(str)
@@ -736,12 +797,19 @@
       const name = String(raw.name || 'Jogador').trim().slice(0, 20);
       if (!name) return null;
       const dedupKey = String(raw.accountId || name.toLowerCase()).trim().toLowerCase().slice(0, 64) || fallbackId;
+      const timerSec = Math.max(0, Number(raw.timerSec || 0));
+      const meters = Math.max(0, Math.floor(Number(raw.meters || 0)));
+      const coins = Math.max(0, Math.floor(Number(raw.coins || 0)));
+      const computedScore = computeRunScore(timerSec, meters, coins);
+      const score = Math.max(computedScore, Math.floor(Number(raw.score || 0)));
+
       return {
         accountId: dedupKey,
         name,
-        timerSec: Math.max(0, Number(raw.timerSec || 0)),
-        meters: Math.max(0, Math.floor(Number(raw.meters || 0))),
-        coins: Math.max(0, Math.floor(Number(raw.coins || 0))),
+        timerSec,
+        score,
+        meters,
+        coins,
         characterName: String(raw.characterName || 'Lucas').slice(0, 24),
         rank: String(raw.rank || 'Corredor Iniciante').slice(0, 32),
         updatedAt: Number(raw.updatedAt || Date.now())
@@ -765,23 +833,31 @@
         if (!prev) {
           mergedMap.set(norm.accountId, norm);
         } else {
-          const betterTimer = norm.timerSec >= prev.timerSec;
+          const betterScore = norm.score > prev.score;
+          const tieBetterTimer = norm.score === prev.score && norm.timerSec >= prev.timerSec;
+          const keepIncoming = betterScore || tieBetterTimer;
           mergedMap.set(norm.accountId, {
             ...prev,
             name: norm.name || prev.name,
+            score: Math.max(prev.score, norm.score),
             timerSec: Math.max(prev.timerSec, norm.timerSec),
-            meters: betterTimer ? Math.max(prev.meters, norm.meters) : Math.max(prev.meters, norm.meters),
-            coins: betterTimer ? Math.max(prev.coins, norm.coins) : Math.max(prev.coins, norm.coins),
-            characterName: norm.characterName || prev.characterName,
-            rank: norm.rank || prev.rank,
+            meters: keepIncoming ? Math.max(prev.meters, norm.meters) : Math.max(prev.meters, norm.meters),
+            coins: keepIncoming ? Math.max(prev.coins, norm.coins) : Math.max(prev.coins, norm.coins),
+            characterName: keepIncoming ? (norm.characterName || prev.characterName) : prev.characterName,
+            rank: keepIncoming ? (norm.rank || prev.rank) : prev.rank,
             updatedAt: Math.max(prev.updatedAt, norm.updatedAt)
           });
         }
       }
 
-      const sorted = Array.from(mergedMap.values()).sort(
-        (a, b) => (Number(b.timerSec || 0) - Number(a.timerSec || 0)) || (Number(b.meters || 0) - Number(a.meters || 0))
-      );
+      const sorted = Array.from(mergedMap.values())
+        .sort(
+          (a, b) =>
+            (Number(b.score || 0) - Number(a.score || 0)) ||
+            (Number(b.timerSec || 0) - Number(a.timerSec || 0)) ||
+            (Number(b.meters || 0) - Number(a.meters || 0))
+        )
+        .slice(0, 100);
 
       globalTopList = sorted;
       writeGlobalTop(sorted);
@@ -803,7 +879,7 @@
         const res = await fetch(url, { method: 'GET', cache: 'no-store' });
         if (!res.ok) {
           if (res.status === 404) {
-            updateSyncStatusBadge(true, 'Top Global Compartilhado');
+            updateSyncStatusBadge(true, 'Auto-Sync • Ranking Mundial');
           }
           return;
         }
@@ -812,7 +888,7 @@
           ? data
           : (data && Array.isArray(data.entries) ? data.entries : []);
         mergeAndSortGlobalTop(entries, true);
-        updateSyncStatusBadge(true, 'Top Global Compartilhado');
+        updateSyncStatusBadge(true, 'Auto-Sync • Ranking Mundial');
       } catch (err) {
         updateSyncStatusBadge(false, 'Cache Local (Sem Rede)');
       }
@@ -831,7 +907,7 @@
           })
         });
         if (res.ok) {
-          updateSyncStatusBadge(true, 'Top Global Compartilhado');
+          updateSyncStatusBadge(true, 'Auto-Sync • Ranking Mundial');
         }
       } catch (err) {
         updateSyncStatusBadge(false, 'Cache Local (Sem Rede)');
@@ -840,26 +916,55 @@
 
     function renderMenuTopPreview() {
       const container = document.getElementById('menu-top-preview-list');
+      const personalBanner = document.getElementById('menu-personal-rank-banner');
+      const personalPosEl = document.getElementById('menu-personal-pos');
+      const personalMetricsEl = document.getElementById('menu-personal-metrics');
+      const personalGapEl = document.getElementById('menu-personal-gap');
       if (!container) return;
 
-      const sorted = [...globalTopList].sort(
-        (a, b) => (Number(b.timerSec || 0) - Number(a.timerSec || 0)) || (Number(b.meters || 0) - Number(a.meters || 0))
-      );
+      const sorted = getRankedWorldList();
+      const activeId = currentAccountKey || null;
+      const personalInfo = getPersonalRankInfo(activeId);
+
+      if (personalBanner && personalPosEl && personalMetricsEl && personalGapEl) {
+        if (activeId) {
+          personalBanner.classList.remove('hidden');
+          const bestScore = Math.max(
+            Number(saveData.bestScore || 0),
+            Number(personalInfo.entry ? personalInfo.entry.score : 0),
+            computeRunScore(saveData.bestTimerSec, saveData.bestMeters, saveData.stats.totalCoins)
+          );
+          personalPosEl.textContent = personalInfo.position
+            ? `#${personalInfo.position} de ${personalInfo.total}`
+            : `Sem recorde (${personalInfo.total} no Top 100)`;
+          personalMetricsEl.textContent = `${bestScore} pts • ${saveData.bestTimerSec.toFixed(1)}s`;
+
+          if (personalInfo.position === 1) {
+            personalGapEl.textContent = 'Você está em #1 no Ranking Mundial!';
+          } else if (personalInfo.nextAbove) {
+            personalGapEl.textContent = `Faltam ~${personalInfo.pointsToNext} pts para ultrapassar ${personalInfo.nextAbove.name} (#${personalInfo.position - 1}).`;
+          } else {
+            personalGapEl.textContent = 'Conclua uma corrida para registrar sua pontuação no Top 100.';
+          }
+        } else {
+          personalBanner.classList.add('hidden');
+        }
+      }
 
       if (sorted.length === 0) {
         container.innerHTML = `
           <div class="flex items-center justify-between text-slate-400 py-1">
             <span>Nenhum recorde publicado ainda</span>
-            <span class="font-display font-bold text-amber-300">0.0s • 0m • 0 🪙</span>
+            <span class="font-display font-bold text-amber-300">0 pts • 0.0s</span>
           </div>
         `;
         return;
       }
 
-      const activeId = currentAccountKey || 'convidado';
       container.innerHTML = sorted.slice(0, 3).map((entry, idx) => {
-        const isMe = entry.accountId === activeId;
+        const isMe = activeId && entry.accountId === activeId;
         const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉';
+        const pts = Math.floor(Number(entry.score || 0));
         return `
           <div class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 bg-slate-950/65 border ${isMe ? 'border-cyan-400/50' : 'border-slate-800/80'}">
             <div class="flex items-center gap-2 min-w-0">
@@ -868,8 +973,8 @@
               <span class="text-[10px] text-slate-400 hidden sm:inline">• ${escapeHtml(entry.characterName || 'Lucas')}</span>
               ${isMe ? '<span class="text-[9px] px-1.5 py-0.2 rounded bg-cyan-400/20 text-cyan-300 font-black">VOCÊ</span>' : ''}
             </div>
-            <div class="shrink-0 font-display font-extrabold text-amber-300 tabular-nums">
-              ${Number(entry.timerSec || 0).toFixed(1)}s <span class="text-[10px] text-emerald-300 font-sans font-bold">(${Number(entry.meters || 0)}m • ${Number(entry.coins || 0)} 🪙)</span>
+            <div class="shrink-0 font-display font-extrabold text-emerald-300 tabular-nums">
+              ${pts} pts <span class="text-[10px] text-amber-300 font-sans font-bold">• ${Number(entry.timerSec || 0).toFixed(1)}s</span>
             </div>
           </div>
         `;
@@ -911,7 +1016,7 @@
         }
 
         cloudReady = true;
-        updateSyncStatusBadge(true, 'Top Global Compartilhado');
+        updateSyncStatusBadge(true, 'Auto-Sync • Ranking Mundial');
 
         const publicCol = collection(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'rush3d_global_top');
         onSnapshot(
@@ -994,7 +1099,35 @@
       box.classList.remove('hidden');
     }
 
-    function handleAccountLogin() {
+    function setAuthMode(mode) {
+      authMode = mode === 'register' ? 'register' : 'login';
+      const titleEl = document.getElementById('auth-card-title');
+      const subEl = document.getElementById('auth-card-subtitle');
+      const loginTab = document.getElementById('tab-auth-login');
+      const regTab = document.getElementById('tab-auth-register');
+      const submitBtn = document.getElementById('btn-auth-submit');
+      const passInput = document.getElementById('input-player-pass');
+
+      showAuthError('');
+
+      if (authMode === 'register') {
+        if (titleEl) titleEl.textContent = 'CADASTRO DE JOGADOR';
+        if (subEl) subEl.textContent = 'Crie seu Nome e Senha para entrar no Ranking Mundial.';
+        if (submitBtn) submitBtn.textContent = 'CADASTRAR';
+        if (passInput) passInput.autocomplete = 'new-password';
+        if (loginTab) loginTab.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+        if (regTab) regTab.className = 'py-1.5 rounded-lg text-xs font-black bg-emerald-400 text-slate-950 transition cursor-pointer';
+      } else {
+        if (titleEl) titleEl.textContent = 'LOGIN DE JOGADOR';
+        if (subEl) subEl.textContent = 'Entre com seu Nome e Senha para salvar recordes e ver Meu Ranking.';
+        if (submitBtn) submitBtn.textContent = 'ENTRAR';
+        if (passInput) passInput.autocomplete = 'current-password';
+        if (loginTab) loginTab.className = 'py-1.5 rounded-lg text-xs font-black bg-cyan-400 text-slate-950 transition cursor-pointer';
+        if (regTab) regTab.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+      }
+    }
+
+    function handleAccountSubmit() {
       const nameInput = document.getElementById('input-player-name');
       const passInput = document.getElementById('input-player-pass');
       const rawName = (nameInput.value || '').trim();
@@ -1013,20 +1146,11 @@
       const db = readAccountsDB();
       const passHash = hashPassword(rawPass);
 
-      if (db[key]) {
-        if (db[key].passHash !== passHash) {
-          showAuthError('Senha incorreta para este nome de jogador.');
+      if (authMode === 'register') {
+        if (db[key]) {
+          showAuthError('Este nome já está cadastrado. Mude para a aba LOGIN ou escolha outro nome.');
           return;
         }
-        currentAccountKey = key;
-        const base = createFreshProfile(db[key].displayName);
-        saveData = {
-          ...base,
-          ...(db[key].profile || {}),
-          displayName: db[key].displayName
-        };
-        toast(`Bem-vindo de volta, ${saveData.displayName}!`);
-      } else {
         currentAccountKey = key;
         saveData = createFreshProfile(rawName);
         db[key] = {
@@ -1035,15 +1159,41 @@
           profile: saveData
         };
         writeAccountsDB(db);
-        toast(`Conta criada para ${rawName}! Seus recordes irão para o Top Global.`);
+        localStorage.setItem(SESSION_KEY, key);
+        showAuthError('');
+        passInput.value = '';
+        buildCharacter(saveData.selectedChar);
+        applyBiome(saveData.selectedBiome);
+        pullUniversalLeaderboard();
+        refreshMenu();
+        toast(`Conta cadastrada para ${rawName}!`);
+        return;
       }
 
+      if (!db[key]) {
+        showAuthError('Conta não encontrada. Use a aba CADASTRO para criar uma nova conta.');
+        return;
+      }
+      if (db[key].passHash !== passHash) {
+        showAuthError('Senha incorreta para este nome de jogador.');
+        return;
+      }
+
+      currentAccountKey = key;
+      const base = createFreshProfile(db[key].displayName);
+      saveData = {
+        ...base,
+        ...(db[key].profile || {}),
+        displayName: db[key].displayName
+      };
       localStorage.setItem(SESSION_KEY, key);
       showAuthError('');
       passInput.value = '';
       buildCharacter(saveData.selectedChar);
       applyBiome(saveData.selectedBiome);
+      pullUniversalLeaderboard();
       refreshMenu();
+      toast(`Bem-vindo de volta, ${saveData.displayName}!`);
     }
 
     function handleGuestMode() {
@@ -1054,27 +1204,30 @@
       buildCharacter(saveData.selectedChar);
       applyBiome(saveData.selectedBiome);
       refreshMenu();
-      toast('Jogando como Convidado');
+      toast('Jogando como Convidado (Ranking Mundial público ativo)');
     }
 
     function handleLogout() {
       currentAccountKey = null;
       localStorage.removeItem(SESSION_KEY);
       saveData = createFreshProfile('Convidado');
+      setAuthMode('login');
       refreshMenu();
       toast('Você saiu da conta');
     }
 
     async function recordScoreInGlobalTop(timerSec, meters, coins) {
       const playerName = currentAccountKey ? saveData.displayName : 'Convidado';
-      const accountId = currentAccountKey || playerName.toLowerCase();
+      const accountId = currentAccountKey || 'convidado';
       const rankLabel = rankFromXp(saveData.xp).name;
       const charDef = CHARACTERS.find(c => c.id === saveData.selectedChar) || CHARACTERS[0];
+      const runScore = computeRunScore(timerSec, meters, coins);
 
       const newEntry = {
         accountId,
         name: playerName,
         timerSec: Number(timerSec.toFixed(1)),
+        score: runScore,
         meters: Math.floor(meters),
         coins: Math.floor(coins),
         characterName: charDef.name,
@@ -1084,6 +1237,11 @@
 
       const sorted = mergeAndSortGlobalTop([newEntry], false);
       const bestEntry = sorted.find(e => e.accountId === accountId) || newEntry;
+
+      if (currentAccountKey) {
+        saveData.bestScore = Math.max(Number(saveData.bestScore || 0), Number(bestEntry.score || 0));
+        writeSave();
+      }
 
       await pushUniversalLeaderboard(sorted);
 
@@ -1213,7 +1371,6 @@
       return mesh;
     }
 
-    // Constrói personagem 3D realista estilizado e articulado sem nada acima ou ao redor
     function buildCharacter(charId) {
       const def = CHARACTERS.find(c => c.id === charId) || CHARACTERS[0];
       if (!scene || typeof THREE === 'undefined') return;
@@ -1256,7 +1413,6 @@
       hair.rotation.x = 0.18;
       headGroup.add(hair);
 
-      // Sobrancelhas, olhos e boca expressivos no rosto
       const browGeo = new THREE.BoxGeometry(0.11, 0.028, 0.04);
       const browL = makeStandardMesh(browGeo, def.hair, 0.6, 0.05);
       browL.position.set(-0.11, 0.095, -0.29);
@@ -1276,7 +1432,6 @@
 
       headGroup.add(browL, browR, eyeL, eyeR, mouth);
 
-      // Detalhes visuais distintos por personagem (boné, lenço, faixa, viseira, gola, capuz)
       if (def.accentStyle === 'cap') {
         const capCrown = makeStandardMesh(new THREE.SphereGeometry(0.34, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.52), def.accent, 0.55, 0.1);
         capCrown.position.set(0, 0.06, 0.02);
@@ -1901,6 +2056,7 @@
       const finalTimer = Number(Math.max(runState.coinTimer, runState.bestRunTimer).toFixed(1));
       const finalMeters = Math.floor(runState.meters);
       const finalCoins = Math.floor(runState.coins);
+      const finalScore = computeRunScore(finalTimer, finalMeters, finalCoins);
 
       if (runKind === 'normal') {
         saveData.coins += finalCoins;
@@ -1914,6 +2070,9 @@
         }
         if (finalMeters > saveData.bestMeters) {
           saveData.bestMeters = finalMeters;
+        }
+        if (finalScore > Number(saveData.bestScore || 0)) {
+          saveData.bestScore = finalScore;
         }
 
         for (const b of BIOMES) {
@@ -1933,11 +2092,11 @@
       const activeName = currentAccountKey ? saveData.displayName : 'Convidado';
       document.getElementById('go-timer').textContent = `${finalTimer.toFixed(1)}s`;
       document.getElementById('go-best').textContent = `${saveData.bestTimerSec.toFixed(1)}s`;
-      document.getElementById('go-extra').textContent = `${finalMeters}m • ${finalCoins}`;
+      document.getElementById('go-extra').textContent = `${finalScore} pts`;
       document.getElementById('go-info').textContent = runKind === 'training'
         ? 'Treino encerrado (sem alterar recordes).'
         : currentAccountKey
-          ? `Recorde de ${activeName} salvo e exibido no Top Global.`
+          ? `Recorde de ${activeName} (${finalScore} pts) enviado ao Ranking Mundial.`
           : 'Dica: coloque seu Nome e Senha no menu para vincular seu recorde à sua conta!';
 
       refreshMenu();
@@ -2263,7 +2422,7 @@
     }
 
     // =======================================================================
-    // 8. MODAIS (PERSONAGENS, LOJA, TOP GLOBAL PÚBLICO, CONQUISTAS, ETC.)
+    // 8. MODAIS (PERSONAGENS, LOJA, RANKING MUNDIAL TOP 100, CONQUISTAS)
     // =======================================================================
     function evaluateAchievements() {
       let changed = false;
@@ -2446,60 +2605,113 @@
       if (localLatest.length > globalTopList.length) {
         globalTopList = localLatest;
       }
-      openModal('TOP GLOBAL — TODOS OS SITES & APARELHOS', (body) => {
-        if (!Array.isArray(globalTopList) || globalTopList.length === 0) {
-          body.innerHTML = `
+
+      openModal('RANKING MUNDIAL — TOP 100 JOGADORES', (body) => {
+        const sorted = getRankedWorldList();
+        const activeId = currentAccountKey || null;
+        const personalInfo = getPersonalRankInfo(activeId);
+        const personalScore = Math.max(
+          Number(saveData.bestScore || 0),
+          Number(personalInfo.entry ? personalInfo.entry.score : 0),
+          computeRunScore(saveData.bestTimerSec, saveData.bestMeters, saveData.stats.totalCoins)
+        );
+        const gapSummary = !activeId
+          ? 'Cadastre-se ou faça login com Nome e Senha para acompanhar seu ranking pessoal.'
+          : personalInfo.position === 1
+            ? 'Você ocupa o 1º lugar do Ranking Mundial!'
+            : personalInfo.nextAbove
+              ? `Faltam ~${personalInfo.pointsToNext} pts para alcançar #${personalInfo.position - 1} (${personalInfo.nextAbove.name}).`
+              : 'Complete uma partida para entrar na classificação por pontuação.';
+
+        const headerCard = document.createElement('div');
+        headerCard.className = 'glass-panel p-3.5 sm:p-4 border-cyan-400/35 flex flex-wrap items-center justify-between gap-3';
+        headerCard.innerHTML = `
+          <div>
+            <div class="text-[10px] uppercase tracking-wider font-extrabold text-cyan-300">Meu Ranking</div>
+            <div class="font-display text-lg sm:text-xl font-black text-white">
+              ${activeId
+                ? (personalInfo.position
+                    ? `#${personalInfo.position} <span class="text-xs font-sans font-semibold text-slate-300">de ${personalInfo.total} no Top 100</span>`
+                    : `Sem recorde <span class="text-xs font-sans font-semibold text-slate-300">(${personalInfo.total} no Top 100)</span>`)
+                : 'Entre na sua conta para ver sua posição'}
+            </div>
+            <div class="text-xs text-slate-300 mt-1">${escapeHtml(gapSummary)}</div>
+          </div>
+          <div class="flex items-center gap-4 text-right">
+            <div>
+              <div class="text-[10px] uppercase text-slate-400 font-bold">Pontuação</div>
+              <div class="font-display text-base font-black text-emerald-300 tabular-nums">${activeId ? personalScore : 0} pts</div>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase text-slate-400 font-bold">Recorde</div>
+              <div class="font-display text-base font-black text-amber-300 tabular-nums">${saveData.bestTimerSec.toFixed(1)}s</div>
+            </div>
+            <button id="btn-refresh-top-now" type="button" class="action-btn bg-cyan-400 text-slate-950 font-black text-xs px-3 py-2">
+              ATUALIZAR
+            </button>
+          </div>
+        `;
+        body.appendChild(headerCard);
+
+        const listBox = document.createElement('div');
+        if (sorted.length === 0) {
+          listBox.innerHTML = `
             <div class="glass-panel p-6 text-center space-y-3 border-cyan-400/30">
-              <div class="font-display text-xl font-black text-cyan-300">TOP GLOBAL VAZIO</div>
-              <p class="text-sm text-slate-300">Nenhum recorde registrado ainda. Entre com seu Nome e Senha e conclua uma corrida para publicar seu recorde no cronômetro SEM MOEDA.</p>
+              <div class="font-display text-xl font-black text-cyan-300">TOP 100 VAZIO</div>
+              <p class="text-sm text-slate-300">Nenhum recorde publicado ainda. Cadastre-se ou faça login e conclua uma corrida para aparecer no Ranking Mundial.</p>
               <div class="grid grid-cols-3 gap-2.5 max-w-sm mx-auto pt-1">
+                <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
+                  <div class="text-[10px] uppercase text-slate-400 font-bold">Pontuação</div>
+                  <div class="font-display text-base font-black text-emerald-300">0 pts</div>
+                </div>
                 <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
                   <div class="text-[10px] uppercase text-slate-400 font-bold">Recorde</div>
                   <div class="font-display text-base font-black text-amber-300">0.0s</div>
                 </div>
                 <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
-                  <div class="text-[10px] uppercase text-slate-400 font-bold">Distância</div>
-                  <div class="font-display text-base font-black text-white">0m</div>
-                </div>
-                <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
-                  <div class="text-[10px] uppercase text-slate-400 font-bold">Moedas</div>
-                  <div class="font-display text-base font-black text-emerald-300">0</div>
+                  <div class="text-[10px] uppercase text-slate-400 font-bold">Dist / 🪙</div>
+                  <div class="font-display text-base font-black text-white">0m • 0</div>
                 </div>
               </div>
             </div>
           `;
-          return;
-        }
-
-        const sorted = [...globalTopList].sort((a, b) => (Number(b.timerSec || 0) - Number(a.timerSec || 0)) || (Number(b.meters || 0) - Number(a.meters || 0)));
-        const activeId = currentAccountKey || 'convidado';
-
-        body.innerHTML = `
-          <div class="space-y-2.5">
-            ${sorted.map((entry, idx) => {
-              const isMe = entry.accountId === activeId;
-              const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}`;
-              return `
-                <div class="glass-panel p-3.5 flex items-center justify-between gap-3 ${idx === 0 ? 'border-amber-400/70' : isMe ? 'border-cyan-400/60' : ''}">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-xl flex items-center justify-center font-display text-base font-black ${idx === 0 ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-cyan-300'}">${medal}</div>
-                    <div class="min-w-0">
-                      <div class="font-bold text-white truncate flex items-center gap-2">
-                        <span>${escapeHtml(entry.name || 'Jogador')}</span>
-                        ${isMe ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-300 font-black">VOCÊ</span>' : ''}
-                      </div>
-                      <div class="text-xs text-slate-400">${escapeHtml(entry.rank || 'Corredor Iniciante')} • ${escapeHtml(entry.characterName || 'Lucas')}</div>
+        } else {
+          listBox.className = 'space-y-2';
+          listBox.innerHTML = sorted.map((entry, idx) => {
+            const isMe = activeId && entry.accountId === activeId;
+            const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+            const pts = Math.floor(Number(entry.score || 0));
+            return `
+              <div class="glass-panel p-3 flex items-center justify-between gap-3 ${idx === 0 ? 'border-amber-400/70' : isMe ? 'border-cyan-400/60' : ''}">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-9 rounded-xl flex items-center justify-center font-display text-sm font-black ${idx === 0 ? 'bg-amber-400 text-slate-950' : idx === 1 ? 'bg-slate-300 text-slate-950' : idx === 2 ? 'bg-amber-700 text-white' : 'bg-slate-800 text-cyan-300'}">${medal}</div>
+                  <div class="min-w-0">
+                    <div class="font-bold text-white truncate flex items-center gap-2">
+                      <span>${escapeHtml(entry.name || 'Jogador')}</span>
+                      ${isMe ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-300 font-black">VOCÊ</span>' : ''}
                     </div>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="font-display text-lg font-black text-amber-300 leading-none">${Number(entry.timerSec || 0).toFixed(1)}s</div>
-                    <div class="text-xs font-bold text-emerald-300 mt-1">${Number(entry.meters || 0)}m • ${Number(entry.coins || 0)} 🪙</div>
+                    <div class="text-xs text-slate-400">${escapeHtml(entry.rank || 'Corredor Iniciante')} • ${escapeHtml(entry.characterName || 'Lucas')} • ${Number(entry.meters || 0)}m • ${Number(entry.coins || 0)} 🪙</div>
                   </div>
                 </div>
-              `;
-            }).join('')}
-          </div>
-        `;
+                <div class="text-right shrink-0">
+                  <div class="font-display text-base sm:text-lg font-black text-emerald-300 leading-none tabular-nums">${pts} pts</div>
+                  <div class="text-xs font-extrabold text-amber-300 mt-1 tabular-nums">Recorde: ${Number(entry.timerSec || 0).toFixed(1)}s</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+        body.appendChild(listBox);
+
+        const refreshBtn = headerCard.querySelector('#btn-refresh-top-now');
+        if (refreshBtn) {
+          refreshBtn.addEventListener('click', async () => {
+            refreshBtn.disabled = true;
+            refreshBtn.textContent = 'ATUALIZANDO...';
+            await pullUniversalLeaderboard();
+            openTopModal();
+          });
+        }
       });
     }
 
@@ -2633,9 +2845,25 @@
         document.getElementById('logged-best-timer').textContent = `${saveData.bestTimerSec.toFixed(1)}s`;
         document.getElementById('logged-runs').textContent = `${saveData.stats.runs}`;
 
-        const sorted = [...globalTopList].sort((a, b) => Number(b.timerSec || 0) - Number(a.timerSec || 0));
-        const pos = sorted.findIndex(e => e.accountId === currentAccountKey);
-        document.getElementById('logged-top-pos').textContent = pos >= 0 ? `#${pos + 1}` : '—';
+        const personalInfo = getPersonalRankInfo(currentAccountKey);
+        const bestScore = Math.max(
+          Number(saveData.bestScore || 0),
+          Number(personalInfo.entry ? personalInfo.entry.score : 0),
+          computeRunScore(saveData.bestTimerSec, saveData.bestMeters, saveData.stats.totalCoins)
+        );
+        document.getElementById('logged-best-score').textContent = `${bestScore}`;
+        document.getElementById('logged-top-pos').textContent = personalInfo.position ? `#${personalInfo.position}` : '—';
+
+        const gapBadge = document.getElementById('logged-gap-badge');
+        if (gapBadge) {
+          if (personalInfo.position === 1) {
+            gapBadge.textContent = '1º Lugar Mundial';
+          } else if (personalInfo.nextAbove) {
+            gapBadge.textContent = `+${personalInfo.pointsToNext} pts p/ #${personalInfo.position - 1}`;
+          } else {
+            gapBadge.textContent = 'Pronto p/ pontuar';
+          }
+        }
       } else {
         formCard.classList.remove('hidden');
         loggedCard.classList.add('hidden');
@@ -2644,11 +2872,13 @@
       renderMenuTopPreview();
     }
 
-    document.getElementById('btn-auth-submit').addEventListener('click', handleAccountLogin);
+    document.getElementById('tab-auth-login').addEventListener('click', () => setAuthMode('login'));
+    document.getElementById('tab-auth-register').addEventListener('click', () => setAuthMode('register'));
+    document.getElementById('btn-auth-submit').addEventListener('click', handleAccountSubmit);
     document.getElementById('btn-auth-guest').addEventListener('click', handleGuestMode);
     document.getElementById('btn-auth-logout').addEventListener('click', handleLogout);
     document.getElementById('input-player-pass').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') handleAccountLogin();
+      if (e.key === 'Enter') handleAccountSubmit();
     });
 
     document.getElementById('btn-play').addEventListener('click', () => startRun('normal'));
